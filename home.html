@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OK Real Estate | Premium Properties | खरेदी, विक्री, भाडे</title>
+    <!-- Google Fonts + Tailwind + Font Awesome + AOS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #fefefe; }
+        .hero-gradient-main {
+            background: linear-gradient(135deg, #0f2b3d 0%, #1e6b5e 100%);
+        }
+        .card-luxury {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-radius: 1.5rem;
+        }
+        .card-luxury:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.35);
+        }
+        .nav-link {
+            position: relative;
+            transition: all 0.2s;
+        }
+        .active-nav {
+            color: #1e6b5e;
+            font-weight: 600;
+        }
+        .active-nav::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #f4a261;
+            border-radius: 4px;
+        }
+        .search-bar:focus {
+            box-shadow: 0 0 0 3px rgba(30, 107, 94, 0.25);
+            border-color: #1e6b5e;
+        }
+        .lang-btn-active {
+            background-color: #1e6b5e !important;
+            color: white !important;
+        }
+        .gradient-text {
+            background: linear-gradient(120deg, #0f2b3d, #1e6b5e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .stat-card {
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        .testimonial-card {
+            background: white;
+            transition: all 0.3s;
+        }
+        .testimonial-card:hover {
+            box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.1);
+        }
+        .category-chip {
+            transition: all 0.2s;
+        }
+        .category-chip-active {
+            background: #1e6b5e !important;
+            color: white !important;
+            box-shadow: 0 8px 20px -8px rgba(30,107,94,0.4);
+        }
+        .price-badge {
+            background: linear-gradient(135deg, #f4a261, #e76f51);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #1e6b5e; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="sticky top-0 z-50 bg-white/98 backdrop-blur-md shadow-lg border-b border-gray-100">
+        <div class="container mx-auto px-5 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2 group cursor-pointer">
+                <i class="fas fa-building text-3xl text-[#1e6b5e] group-hover:scale-110 transition"></i>
+                <span class="text-2xl font-extrabold tracking-tight text-gray-800">OK <span class="text-[#1e6b5e]">Real Estate</span></span>
+            </div>
+
+            <!-- Desktop Navigation -->
+          <nav class="hidden md:flex items-center space-x-1 lg:space-x-4">
+    <a href="#" data-nav="all" class="nav-link px-4 py-2 rounded-full font-medium text-gray-700 hover:text-[#1e6b5e] transition" data-key="nav_home">मुख्यपृष्ठ</a>
+    <a href="#" data-nav="buy" class="nav-link px-4 py-2 rounded-full font-medium text-gray-700 hover:text-[#1e6b5e] transition" data-key="nav_buy">खरेदी & विक्री</a>
+    <a href="#" data-nav="rent" class="nav-link px-4 py-2 rounded-full font-medium text-gray-700 hover:text-[#1e6b5e] transition" data-key="nav_rent">भाडे</a>
+    <a href="#" data-nav="hall" class="nav-link px-4 py-2 rounded-full font-medium text-gray-700 hover:text-[#1e6b5e] transition" data-key="nav_hall">हॉल / शॉप</a>
+</nav>
+
+            <!-- Right: Language Switcher + Post Property -->
+            <div class="flex items-center gap-3">
+                <div class="flex bg-gray-100 rounded-full p-1 shadow-inner">
+                    <button data-lang="mr" class="lang-btn text-xs font-bold px-3 py-1.5 rounded-full transition-all mr-1">मराठी</button>
+                    <button data-lang="hi" class="lang-btn text-xs font-bold px-3 py-1.5 rounded-full transition-all mx-0.5">हिंदी</button>
+                    <button data-lang="en" class="lang-btn text-xs font-bold px-3 py-1.5 rounded-full transition-all">English</button>
+                </div>
+                <button class="bg-[#0f2b3d] text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-[#1e6b5e] transition flex items-center gap-2"><i class="fas fa-plus-circle"></i> <span data-key="post_property">प्रॉपर्टी पोस्ट करा</span></button>
+                <button class="md:hidden text-gray-700 text-2xl" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="md:hidden bg-white border-t border-gray-200 py-4 px-5 hidden flex-col gap-3">
+    <a href="#" data-nav="all" class="py-2 font-medium border-b border-gray-100 flex items-center gap-2"><i class="fas fa-home w-6"></i><span data-key="nav_home">मुख्यपृष्ठ</span></a>
+    <a href="#" data-nav="buy" class="py-2 font-medium border-b border-gray-100 flex items-center gap-2"><i class="fas fa-home w-6"></i><span data-key="nav_buy">खरेदी & विक्री</span></a>
+    <a href="#" data-nav="rent" class="py-2 font-medium border-b border-gray-100 flex items-center gap-2"><i class="fas fa-key w-6"></i><span data-key="nav_rent">भाडे</span></a>
+   
+
+        </div>
+    </header>
+
+    <!-- ============= HERO SECTION ============= -->
+    <section class="hero-gradient-main text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -mr-48 -mt-48"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl -ml-32 -mb-32"></div>
+        <div class="container mx-auto px-5 lg:px-8 py-20 md:py-28 relative z-10">
+            <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+                <span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-5 py-1.5 text-sm font-semibold tracking-wide mb-5" data-key="hero_badge">🏆 महाराष्ट्रातील नंबर १ रिअल इस्टेट प्लॅटफॉर्म</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight" data-key="hero_title">तुमचे <span class="text-amber-300">स्वप्नातील घर</span> आता सापडेल सहज</h1>
+                <p class="text-white/90 text-lg md:text-xl mt-5 max-w-2xl mx-auto" data-key="hero_desc">२०००+ विश्वसनीय मालमत्ता | थेट मालकांशी संपर्क | १००% सुरक्षित व्यवहार</p>
+                
+                <!-- Search Box -->
+                <div class="mt-10 bg-white rounded-2xl shadow-2xl p-4 md:p-5" data-aos="fade-up" data-aos-delay="200">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <div class="relative">
+                            <i class="fas fa-map-marker-alt absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" id="searchCityInput" placeholder="शहर / क्षेत्र शोधा" class="search-bar w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl focus:outline-none text-gray-700">
+                        </div>
+                        <div class="relative">
+                            <i class="fas fa-tag absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <select id="searchTypeSelect" class="w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-white text-gray-700">
+                                <option value="all" data-key="opt_all">सर्व</option>
+                                <option value="buy" data-key="opt_buy">खरेदी</option>
+                                <option value="sell" data-key="opt_sell">विक्री</option>
+                                <option value="rent" data-key="opt_rent">भाडे</option>
+                            </select>
+                        </div>
+                        <div class="relative">
+                            <i class="fas fa-layer-group absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <select id="searchPropTypeSelect" class="w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-white text-gray-700">
+                                <option value="all" data-key="prop_all">सर्व प्रकार</option>
+                                <option value="home" data-key="prop_res">घर / अपार्टमेंट</option>
+                                <option value="commercial" data-key="prop_com">दुकान / कमर्शियल</option>
+                                <option value="hall" data-key="prop_hall">फंक्शन हॉल / लॉन</option>
+                            </select>
+                        </div>
+                        <button id="searchBtn" class="bg-[#f4a261] hover:bg-[#e76f51] text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-md"><i class="fas fa-search"></i> <span data-key="search_btn">शोधा</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= STATS SECTION ============= -->
+    <section class="py-12 bg-white border-b border-gray-100">
+        <div class="container mx-auto px-5 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="stat-card p-4" data-aos="zoom-in"><div class="text-3xl font-black text-[#1e6b5e]">2000+</div><div class="text-gray-500 text-sm" data-key="stat1">सक्रिय सूची</div></div>
+                <div class="stat-card p-4" data-aos="zoom-in" data-aos-delay="100"><div class="text-3xl font-black text-[#1e6b5e]">500+</div><div class="text-gray-500 text-sm" data-key="stat2">आनंदी ग्राहक</div></div>
+                <div class="stat-card p-4" data-aos="zoom-in" data-aos-delay="200"><div class="text-3xl font-black text-[#1e6b5e]">50+</div><div class="text-gray-500 text-sm" data-key="stat3">शहरे</div></div>
+                <div class="stat-card p-4" data-aos="zoom-in" data-aos-delay="300"><div class="text-3xl font-black text-[#1e6b5e]">24/7</div><div class="text-gray-500 text-sm" data-key="stat4">ग्राहक सहाय्य</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= FEATURED PROPERTIES SECTION ============= -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-5 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-[#1e6b5e] font-semibold text-sm uppercase tracking-wider" data-key="featured_badge">✨ प्रीमियम कलेक्शन</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2" data-key="featured_title">विशेष मालमत्ता सूची</h2>
+                <p class="text-gray-500 mt-3 max-w-2xl mx-auto" data-key="featured_sub">सर्वोत्तम स्थान, उत्कृष्ट सुविधा आणि प्रीमियम जीवनशैलीसाठी निवडलेल्या मालमत्ता</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="propertyGrid">
+                <!-- dynamic cards injected -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= WHY CHOOSE US ============= -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-5 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                <span class="text-[#1e6b5e] font-semibold" data-key="why_badge">आमचे वैशिष्ट्य</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2" data-key="why_title">OK Real Estate का निवडावे?</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-2xl bg-gray-50 hover:shadow-xl transition" data-aos="flip-left"><div class="w-20 h-20 bg-[#1e6b5e]/10 rounded-full flex items-center justify-center mx-auto"><i class="fas fa-shield-alt text-3xl text-[#1e6b5e]"></i></div><h3 class="text-xl font-bold mt-4" data-key="why_safe">१००% सुरक्षित</h3><p class="text-gray-500 mt-2" data-key="why_safe_desc">प्रत्येक मालमत्ता सत्यापित आणि कायदेशीर</p></div>
+                <div class="text-center p-6 rounded-2xl bg-gray-50 hover:shadow-xl transition" data-aos="flip-left" data-aos-delay="100"><div class="w-20 h-20 bg-[#f4a261]/10 rounded-full flex items-center justify-center mx-auto"><i class="fas fa-hand-holding-usd text-3xl text-[#f4a261]"></i></div><h3 class="text-xl font-bold mt-4" data-key="why_price">सर्वोत्तम किंमत</h3><p class="text-gray-500 mt-2" data-key="why_price_desc">बाजारातील सर्वात कमी दरांची हमी</p></div>
+                <div class="text-center p-6 rounded-2xl bg-gray-50 hover:shadow-xl transition" data-aos="flip-left" data-aos-delay="200"><div class="w-20 h-20 bg-[#e76f51]/10 rounded-full flex items-center justify-center mx-auto"><i class="fas fa-headset text-3xl text-[#e76f51]"></i></div><h3 class="text-xl font-bold mt-4" data-key="why_support">२४/७ सहाय्य</h3><p class="text-gray-500 mt-2" data-key="why_support_desc">मराठी, हिंदी, इंग्रजी भाषेत मदत</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= TESTIMONIALS ============= -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-5 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800" data-key="testimonial_title">ग्राहकांचे अनुभव</h2>
+                <p class="text-gray-500 mt-2" data-key="testimonial_sub">२०००+ आनंदी ग्राहकांचा विश्वास</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="testimonial-card p-6 rounded-2xl shadow-md" data-aos="fade-up"><div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 bg-[#1e6b5e]/20 rounded-full flex items-center justify-center"><i class="fas fa-user text-xl text-[#1e6b5e]"></i></div><div><h4 class="font-bold">राजेश पाटील</h4><div class="flex text-amber-400 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-gray-600" data-key="testimonial1">"OK Real Estate वरून माझे स्वप्नातील घर मिळाले. प्रक्रिया खूप सोपी आणि पारदर्शक होती."</p></div>
+                <div class="testimonial-card p-6 rounded-2xl shadow-md" data-aos="fade-up" data-aos-delay="100"><div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 bg-[#1e6b5e]/20 rounded-full flex items-center justify-center"><i class="fas fa-user text-xl text-[#1e6b5e]"></i></div><div><h4 class="font-bold">स्मिता देशमुख</h4><div class="flex text-amber-400 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-gray-600" data-key="testimonial2">"दुकान भाड्याने घेण्यासाठी उत्तम प्लॅटफॉर्म. थेट मालकाशी संपर्क झाला, मध्यस्थ नाही."</p></div>
+                <div class="testimonial-card p-6 rounded-2xl shadow-md" data-aos="fade-up" data-aos-delay="200"><div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 bg-[#1e6b5e]/20 rounded-full flex items-center justify-center"><i class="fas fa-user text-xl text-[#1e6b5e]"></i></div><div><h4 class="font-bold">अमोद कुलकर्णी</h4><div class="flex text-amber-400 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div><p class="text-gray-600" data-key="testimonial3">"फंक्शन हॉल शोधत होतो. OK Real Estate वरून उत्तम पर्याय मिळाला. धन्यवाद!"</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="bg-gradient-to-r from-[#0f2b3d] to-[#1e6b5e] py-16">
+        <div class="container mx-auto px-5 text-center text-white">
+            <h2 class="text-3xl md:text-4xl font-bold" data-key="cta_title">तुमची मालमत्ता विक्रीसाठी किंवा भाड्याने द्यायची आहे का?</h2>
+            <p class="text-white/90 text-lg mt-3 max-w-2xl mx-auto" data-key="cta_desc">OK Real Estate वर फ्रीमध्ये प्रॉपर्टी पोस्ट करा आणि लाखो खरेदीदारांपर्यंत पोहोचवा.</p>
+            <button class="mt-8 bg-[#f4a261] hover:bg-[#e76f51] text-white px-8 py-3 rounded-full font-bold text-lg shadow-xl hover:scale-105 transition inline-flex items-center gap-2"><i class="fas fa-plus-circle"></i> <span data-key="cta_btn">आजच पोस्ट करा (फ्री)</span></button>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center">
+        <p>© 2025 OK Real Estate - <span data-key="footer_text">सर्वाधिकार सुरक्षित. तुमचे स्वप्न साकार करण्यासाठी वचनबद्ध.</span></p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 700, once: true });
+        
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if(mobileToggle) mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // ==================== 12+ PROPERTIES DATABASE ====================
+        const properties = [
+            { id: 1, nameMr: "२ BHK लग्झरी अपार्टमेंट", nameHi: "२ BHK लग्जरी अपार्टमेंट", nameEn: "2 BHK Luxury Apartment", location: "कोथरूड, पुणे", city: "Pune", price: 12500000, priceStrMr: "₹ १.२५ कोटी", priceStrHi: "₹ १.२५ करोड़", priceStrEn: "₹ 1.25 Cr", type: "buy", category: "home", bhk: "2 BHK", bath: "2", area: "1050 sq.ft", tagMr: "विक्रीसाठी", tagHi: "बिक्री के लिए", tagEn: "For Sale", img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&h=400&fit=crop" },
+            { id: 2, nameMr: "३ BHK फॅमिली फ्लॅट", nameHi: "३ BHK फैमिली फ्लैट", nameEn: "3 BHK Family Flat", location: "वानवडी, पुणे", city: "Pune", price: 35000, priceStrMr: "₹ ३५,०००/महिना", priceStrHi: "₹ ३५,०००/महीना", priceStrEn: "₹ 35,000/month", type: "rent", category: "home", bhk: "3 BHK", bath: "3", area: "1200 sq.ft", tagMr: "भाडे", tagHi: "किराया", tagEn: "For Rent", img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&h=400&fit=crop" },
+            { id: 3, nameMr: "प्राइम लोकेशन शोरूम", nameHi: "प्राइम लोकेशन शोरूम", nameEn: "Prime Location Showroom", location: "कॅम्प, पुणे", city: "Pune", price: 24000000, priceStrMr: "₹ २.४ कोटी", priceStrHi: "₹ २.४ करोड़", priceStrEn: "₹ 2.4 Cr", type: "sell", category: "commercial", bhk: "450 sq.ft", bath: "2", area: "450 sq.ft", tagMr: "दुकान विक्री", tagHi: "दुकान बिक्री", tagEn: "Shop Sale", img: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=600&h=400&fit=crop" },
+            { id: 4, nameMr: "ग्रँड फंक्शन हॉल", nameHi: "ग्रैंड फंक्शन हॉल", nameEn: "Grand Function Hall", location: "शिवाजीनगर, पुणे", city: "Pune", price: 45000, priceStrMr: "₹ ४५,०००/कार्यक्रम", priceStrHi: "₹ ४५,०००/इवेंट", priceStrEn: "₹ 45,000/event", type: "rent", category: "hall", bhk: "400 क्षमता", bath: "3", area: "3200 sq.ft", tagMr: "इव्हेंट हॉल", tagHi: "इवेंट हॉल", tagEn: "Event Hall", img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&h=400&fit=crop" },
+            { id: 5, nameMr: "४ BHK लग्झरी व्हिला", nameHi: "४ BHK लग्जरी विला", nameEn: "4 BHK Luxury Villa", location: "केळवड, निगडी", city: "Pune", price: 38000000, priceStrMr: "₹ ३.८ कोटी", priceStrHi: "₹ ३.८ करोड़", priceStrEn: "₹ 3.8 Cr", type: "buy", category: "home", bhk: "4 BHK", bath: "4", area: "2800 sq.ft", tagMr: "लक्झरी विक्री", tagHi: "लग्जरी बिक्री", tagEn: "Luxury Sale", img: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&h=400&fit=crop" },
+            { id: 6, nameMr: "प्रीमियम पीजी (महिला/पुरुष)", nameHi: "प्रीमियम पीजी (महिला/पुरुष)", nameEn: "Premium PG (Women/Men)", location: "हिंजवडी, पुणे", city: "Pune", price: 12000, priceStrMr: "₹ १२,०००/महिना", priceStrHi: "₹ १२,०००/महीना", priceStrEn: "₹ 12,000/month", type: "rent", category: "home", bhk: "सिंगल/शेअर", bath: "2", area: "400 sq.ft", tagMr: "पीजी", tagHi: "पीजी", tagEn: "PG", img: "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=600&h=400&fit=crop" },
+            { id: 7, nameMr: "ऑफिस स्पेस (IT पार्क)", nameHi: "ऑफिस स्पेस (IT पार्क)", nameEn: "Office Space (IT Park)", location: "हिंजवडी, पुणे", city: "Pune", price: 65000, priceStrMr: "₹ ६५,०००/महिना", priceStrHi: "₹ ६५,०००/महीना", priceStrEn: "₹ 65,000/month", type: "rent", category: "commercial", bhk: "850 sq.ft", bath: "2", area: "850 sq.ft", tagMr: "ऑफिस भाडे", tagHi: "ऑफिस किराया", tagEn: "Office Rent", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop" },
+            { id: 8, nameMr: "समुद्रकिनारी बंगला", nameHi: "समुद्र तट बंगला", nameEn: "Beachfront Bungalow", location: "अलिबाग, रायगड", city: "Mumbai", price: 75000000, priceStrMr: "₹ ७.५ कोटी", priceStrHi: "₹ ७.५ करोड़", priceStrEn: "₹ 7.5 Cr", type: "sell", category: "home", bhk: "5 BHK", bath: "5", area: "4500 sq.ft", tagMr: "विक्रीसाठी", tagHi: "बिक्री के लिए", tagEn: "For Sale", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop" },
+            { id: 9, nameMr: "मॉलमधील दुकान", nameHi: "मॉल में दुकान", nameEn: "Mall Shop", location: "अंधेरी, मुंबई", city: "Mumbai", price: 95000, priceStrMr: "₹ ९५,०००/महिना", priceStrHi: "₹ ९५,०००/महीना", priceStrEn: "₹ 95,000/month", type: "rent", category: "commercial", bhk: "520 sq.ft", bath: "2", area: "520 sq.ft", tagMr: "दुकान भाडे", tagHi: "दुकान किराया", tagEn: "Shop Rent", img: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600&h=400&fit=crop" },
+            { id: 10, nameMr: "बँक्वेट हॉल (५०० क्षमता)", nameHi: "बैंक्वेट हॉल (५०० क्षमता)", nameEn: "Banquet Hall (500 capacity)", location: "नाशिक रोड, नाशिक", city: "Nashik", price: 60000, priceStrMr: "₹ ६०,०००/कार्यक्रम", priceStrHi: "₹ ६०,०००/इवेंट", priceStrEn: "₹ 60,000/event", type: "rent", category: "hall", bhk: "500 लोक", bath: "4", area: "4500 sq.ft", tagMr: "हॉल भाडे", tagHi: "हॉल किराया", tagEn: "Hall Rent", img: "hall6.jpg" },
+            { id: 11, nameMr: "१ BHK स्वस्त फ्लॅट", nameHi: "१ BHK किफायती फ्लैट", nameEn: "1 BHK Affordable Flat", location: "हडपसर, पुणे", city: "Pune", price: 4800000, priceStrMr: "₹ ४८ लाख", priceStrHi: "₹ ४८ लाख", priceStrEn: "₹ 48 Lacs", type: "sell", category: "home", bhk: "1 BHK", bath: "1", area: "520 sq.ft", tagMr: "विक्रीसाठी", tagHi: "बिक्री के लिए", tagEn: "For Sale", img: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&h=400&fit=crop" },
+            { id: 12, nameMr: "को-वर्किंग स्पेस", nameHi: "को-वर्किंग स्पेस", nameEn: "Co-working Space", location: "बनेर, पुणे", city: "Pune", price: 25000, priceStrMr: "₹ २५,०००/महिना", priceStrHi: "₹ २५,०००/महीना", priceStrEn: "₹ 25,000/month", type: "rent", category: "commercial", bhk: "550 sq.ft", bath: "2", area: "550 sq.ft", tagMr: "ऑफिस भाडे", tagHi: "ऑफिस किराया", tagEn: "Office Rent", img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&h=400&fit=crop" }
+        ];
+
+        // Language Dictionary
+        const translations = {
+            mr: { nav_home: "मुख्यपृष्ठ", nav_buy: "खरेदी&विक्री",nav_rent: "भाडे", post_property: "प्रॉपर्टी पोस्ट करा", hero_badge: "🏆 महाराष्ट्रातील नंबर १ रिअल इस्टेट प्लॅटफॉर्म", hero_title: "तुमचे स्वप्नातील घर आता सापडेल सहज", hero_desc: "२०००+ विश्वसनीय मालमत्ता | थेट मालकांशी संपर्क | १००% सुरक्षित व्यवहार", opt_all: "सर्व", opt_buy: "खरेदी", opt_sell: "विक्री", opt_rent: "भाडे", prop_all: "सर्व प्रकार", prop_res: "घर / अपार्टमेंट", prop_com: "दुकान / कमर्शियल", prop_hall: "फंक्शन हॉल / लॉन", search_btn: "शोधा", stat1: "सक्रिय सूची", stat2: "आनंदी ग्राहक", stat3: "शहरे", stat4: "ग्राहक सहाय्य", featured_badge: "✨ प्रीमियम कलेक्शन", featured_title: "विशेष मालमत्ता सूची", featured_sub: "सर्वोत्तम स्थान, उत्कृष्ट सुविधा आणि प्रीमियम जीवनशैलीसाठी निवडलेल्या मालमत्ता", why_badge: "आमचे वैशिष्ट्य", why_title: "OK Real Estate का निवडावे?", why_safe: "१००% सुरक्षित", why_safe_desc: "प्रत्येक मालमत्ता सत्यापित आणि कायदेशीर", why_price: "सर्वोत्तम किंमत", why_price_desc: "बाजारातील सर्वात कमी दरांची हमी", why_support: "२४/७ सहाय्य", why_support_desc: "मराठी, हिंदी, इंग्रजी भाषेत मदत", testimonial_title: "ग्राहकांचे अनुभव", testimonial_sub: "२०००+ आनंदी ग्राहकांचा विश्वास", cta_title: "तुमची मालमत्ता विक्रीसाठी किंवा भाड्याने द्यायची आहे का?", cta_desc: "OK Real Estate वर फ्रीमध्ये प्रॉपर्टी पोस्ट करा आणि लाखो खरेदीदारांपर्यंत पोहोचवा.", cta_btn: "आजच पोस्ट करा (फ्री)", footer_text: "सर्वाधिकार सुरक्षित. तुमचे स्वप्न साकार करण्यासाठी वचनबद्ध.", details_btn: "तपशील" },
+            hi: { nav_home: "होम", nav_buy: "खरीदें&बेचें", nav_rent: "किराया",  post_property: "संपत्ति पोस्ट करें", hero_badge: "🏆 महाराष्ट्र का नंबर १ रियल एस्टेट प्लेटफॉर्म", hero_title: "अपना सपनों का घर अब आसानी से खोजें", hero_desc: "२०००+ विश्वसनीय संपत्तियाँ | सीधे मालिक से संपर्क | १००% सुरक्षित लेनदेन", opt_all: "सभी", opt_buy: "खरीदें", opt_sell: "बेचें", opt_rent: "किराया", prop_all: "सभी प्रकार", prop_res: "घर / अपार्टमेंट", prop_com: "दुकान / कमर्शियल", prop_hall: "फंक्शन हॉल / लॉन", search_btn: "खोजें", stat1: "सक्रिय सूची", stat2: "खुश ग्राहक", stat3: "शहरें", stat4: "ग्राहक सहायता", featured_badge: "✨ प्रीमियम कलेक्शन", featured_title: "विशेष संपत्ति सूची", featured_sub: "सर्वोत्तम स्थान, उत्कृष्ट सुविधाएँ और प्रीमियम जीवनशैली के लिए चुनी गई संपत्तियाँ", why_badge: "हमारी विशेषता", why_title: "OK Real Estate क्यों चुनें?", why_safe: "१००% सुरक्षित", why_safe_desc: "हर संपत्ति सत्यापित और कानूनी", why_price: "सर्वोत्तम मूल्य", why_price_desc: "बाजार में सबसे कम दरों की गारंटी", why_support: "२४/७ सहायता", why_support_desc: "मराठी, हिंदी, अंग्रेज़ी में मदद", testimonial_title: "ग्राहकों के अनुभव", testimonial_sub: "२०००+ खुश ग्राहकों का विश्वास", cta_title: "क्या आपकी संपत्ति बिक्री या किराए पर देनी है?", cta_desc: "OK Real Estate पर मुफ्त में संपत्ति पोस्ट करें और लाखों खरीदारों तक पहुँचें।", cta_btn: "आज पोस्ट करें (मुफ्त)", footer_text: "सर्वाधिकार सुरक्षित। आपके सपने को साकार करने के लिए प्रतिबद्ध।", details_btn: "विवरण" },
+            en: { nav_home: "Home", nav_buy: "Buy&Sell",  nav_rent: "Rent",  post_property: "Post Property", hero_badge: "🏆 Maharashtra's #1 Real Estate Platform", hero_title: "Find Your Dream Home Easily", hero_desc: "2000+ Trusted Properties | Direct Owner Contact | 100% Secure Transactions", opt_all: "All", opt_buy: "Buy", opt_sell: "Sell", opt_rent: "Rent", prop_all: "All Types", prop_res: "Home / Apartment", prop_com: "Shop / Commercial", prop_hall: "Function Hall / Lawn", search_btn: "Search", stat1: "Active Listings", stat2: "Happy Clients", stat3: "Cities", stat4: "Customer Support", featured_badge: "✨ Premium Collection", featured_title: "Featured Properties", featured_sub: "Curated properties for the best locations, amenities and premium lifestyle", why_badge: "Our Features", why_title: "Why Choose OK Real Estate?", why_safe: "100% Secure", why_safe_desc: "Every property verified & legal", why_price: "Best Price", why_price_desc: "Lowest market rates guaranteed", why_support: "24/7 Support", why_support_desc: "Help in Marathi, Hindi, English", testimonial_title: "Client Testimonials", testimonial_sub: "Trusted by 2000+ happy customers", cta_title: "Have a property to sell or rent?", cta_desc: "Post your property for free on OK Real Estate and reach millions of buyers.", cta_btn: "Post Now (Free)", footer_text: "All rights reserved. Committed to fulfill your dream.", details_btn: "Details" }
+        };
+
+        let currentLang = 'mr';
+        let currentFilterType = 'all';
+        let currentSearchCity = '';
+        let currentPropCategory = 'all';
+
+        function renderProperties() {
+            let filtered = properties.filter(p => {
+                if (currentFilterType !== 'all' && p.type !== currentFilterType) return false;
+                if (currentPropCategory !== 'all' && p.category !== currentPropCategory) return false;
+                if (currentSearchCity && !p.location.toLowerCase().includes(currentSearchCity.toLowerCase()) && !p.city.toLowerCase().includes(currentSearchCity.toLowerCase())) return false;
+                return true;
+            });
+            const container = document.getElementById('propertyGrid');
+            if (!container) return;
+            container.innerHTML = '';
+            const dict = translations[currentLang];
+            filtered.forEach(prop => {
+                let name = currentLang === 'mr' ? prop.nameMr : (currentLang === 'hi' ? prop.nameHi : prop.nameEn);
+                let price = currentLang === 'mr' ? prop.priceStrMr : (currentLang === 'hi' ? prop.priceStrHi : prop.priceStrEn);
+                let tag = currentLang === 'mr' ? prop.tagMr : (currentLang === 'hi' ? prop.tagHi : prop.tagEn);
+                let typeIcon = prop.type === 'buy' ? 'fa-home' : (prop.type === 'sell' ? 'fa-chart-line' : 'fa-key');
+                let typeColor = prop.type === 'buy' ? 'bg-emerald-600' : (prop.type === 'sell' ? 'bg-amber-600' : 'bg-blue-600');
+                let card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden shadow-lg card-luxury border border-gray-100";
+                card.setAttribute('data-type', prop.type);
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${prop.img}" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105" alt="property">
+                        <span class="absolute top-3 left-3 ${typeColor} text-white text-xs font-bold px-3 py-1 rounded-full shadow-md"><i class="fas ${typeIcon} mr-1"></i> ${tag}</span>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                            <span class="text-white text-sm font-semibold"><i class="fas fa-map-marker-alt"></i> ${prop.location}</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-extrabold text-gray-800 mb-2">${name}</h3>
+                        <div class="flex flex-wrap gap-3 mt-2 text-gray-500 text-sm">
+                            <span><i class="fas fa-bed"></i> ${prop.bhk}</span>
+                            <span><i class="fas fa-bath"></i> ${prop.bath} Bath</span>
+                            <span><i class="fas fa-ruler-combined"></i> ${prop.area}</span>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center border-t pt-4">
+                            <div><span class="text-2xl font-black text-[#1e6b5e]">${price}</span></div>
+                            <button class="details-btn bg-gray-100 hover:bg-[#1e6b5e] hover:text-white transition px-4 py-2 rounded-full text-sm font-semibold" data-prop-id="${prop.id}"><i class="fas fa-info-circle mr-1"></i> ${dict.details_btn}</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            document.querySelectorAll('.details-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    let id = parseInt(btn.getAttribute('data-prop-id'));
+                    let prop = properties.find(p => p.id === id);
+                    if (prop) {
+                        let name = currentLang === 'mr' ? prop.nameMr : (currentLang === 'hi' ? prop.nameHi : prop.nameEn);
+                        alert(currentLang === 'mr' ? `${name} चे अधिक तपशील लवकरच उपलब्ध होतील.` : (currentLang === 'hi' ? `${name} के अधिक विवरण जल्द उपलब्ध होंगे।` : `More details about ${name} will be available soon.`));
+                    }
+                });
+            });
+        }
+
+        function applyFilters() {
+            currentFilterType = document.getElementById('searchTypeSelect')?.value || 'all';
+            currentPropCategory = document.getElementById('searchPropTypeSelect')?.value || 'all';
+            currentSearchCity = document.getElementById('searchCityInput')?.value || '';
+            renderProperties();
+        }
+
+        function filterByCategory(category) {
+    // फिल्टरिंग करा
+    if (category === 'all') {
+        currentFilterType = 'all';
+        currentPropCategory = 'all';
+    } else if (category === 'buy') {
+        currentFilterType = 'buy';
+        currentPropCategory = 'all';
+    } else if (category === 'sell') {
+        currentFilterType = 'sell';
+        currentPropCategory = 'all';
+    } else if (category === 'rent') {
+        currentFilterType = 'rent';
+        currentPropCategory = 'all';
+    } else if (category === 'hall') {
+        currentFilterType = 'all';
+        currentPropCategory = 'hall';
+    }
+    
+    renderProperties();
+    
+    // अ‍ॅक्टिव्ह नेव्हिगेशन स्टाईल
+    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active-nav'));
+    const activeLink = document.querySelector(`.nav-link[data-nav="${category}"]`);
+    if (activeLink) activeLink.classList.add('active-nav');
+}
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('lang-btn-active'));
+            document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('lang-btn-active');
+            renderProperties();
+        }
+
+        document.querySelectorAll('.nav-link').forEach(nav => {
+            nav.addEventListener('click', (e) => {
+                e.preventDefault();
+                const cat = nav.getAttribute('data-nav');
+                filterByCategory(cat);
+            });
+        });
+        document.querySelectorAll('.category-main-btn')?.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const cat = btn.getAttribute('data-cat');
+                filterByCategory(cat);
+            });
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+        });
+        document.getElementById('searchBtn')?.addEventListener('click', applyFilters);
+        document.getElementById('searchCityInput')?.addEventListener('keyup', (e) => { if(e.key === 'Enter') applyFilters(); });
+        document.getElementById('searchTypeSelect')?.addEventListener('change', applyFilters);
+        document.getElementById('searchPropTypeSelect')?.addEventListener('change', applyFilters);
+
+        applyLanguage('mr');
+        filterByCategory('all');
+    </script>
+</body>

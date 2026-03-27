@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OK Real Estate - Hall & Shop | हॉल आणि शॉप</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #fefefe; }
+        .hero-gradient { background: linear-gradient(135deg, #0f2b3d 0%, #1e6b5e 100%); }
+        .card-luxury { transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1); border-radius: 1.5rem; }
+        .card-luxury:hover { transform: translateY(-12px); box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.35); }
+        .lang-btn-active { background-color: #1e6b5e !important; color: white !important; }
+    </style>
+</head>
+<body>
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-100">
+        <div class="container mx-auto px-5 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center space-x-2">
+                <i class="fas fa-building text-3xl text-[#1e6b5e]"></i>
+                <span class="text-2xl font-extrabold text-gray-800">OK <span class="text-[#1e6b5e]">Real Estate</span></span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-4">
+                <a href="index.html" class="px-4 py-2 rounded-full font-medium text-gray-700 hover:text-[#1e6b5e] transition">मुख्यपृष्ठ</a>
+                <a href="buy&sell.html" class="px-4 py-2 rounded-full font-medium text-gray-700 hover:text-[#1e6b5e] transition">खरेदी & विक्री</a>
+                <a href="rent.html" class="px-4 py-2 rounded-full font-medium text-gray-700 hover:text-[#1e6b5e] transition">भाडे</a>
+                <a href="shop.html" class="px-4 py-2 rounded-full font-semibold text-[#1e6b5e] border-b-2 border-[#f4a261]">हॉल / शॉप</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <div class="flex bg-gray-100 rounded-full p-1">
+                    <button data-lang="mr" class="lang-btn text-xs font-bold px-3 py-1.5 rounded-full mr-1">मराठी</button>
+                    <button data-lang="hi" class="lang-btn text-xs font-bold px-3 py-1.5 rounded-full mx-0.5">हिंदी</button>
+                    <button data-lang="en" class="lang-btn text-xs font-bold px-3 py-1.5 rounded-full">English</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-gradient text-white py-20 text-center">
+        <div class="container mx-auto px-5">
+            <h1 class="text-4xl md:text-5xl font-bold" id="pageTitle">हॉल आणि शॉप</h1>
+            <p class="text-white/80 text-lg mt-3" id="pageDesc">फंक्शन हॉल, लॉन, दुकाने, शोरूम भाड्याने किंवा विक्रीसाठी</p>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-5 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="propertyGrid"></div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 700, once: true });
+        
+        const hallShopProperties = [
+            { id: 1, nameMr: "ग्रँड फंक्शन हॉल", nameHi: "ग्रैंड फंक्शन हॉल", nameEn: "Grand Function Hall", location: "शिवाजीनगर, पुणे", priceMr: "₹ ४५,०००/कार्यक्रम", priceHi: "₹ ४५,०००/इवेंट", priceEn: "₹ 45,000/event", type: "hall", capacity: "400 लोक", area: "3200 sq.ft", tagMr: "हॉल भाडे", tagHi: "हॉल किराया", tagEn: "Hall Rent", img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&h=400&fit=crop" },
+            { id: 2, nameMr: "प्राइम लोकेशन शोरूम", nameHi: "प्राइम लोकेशन शोरूम", nameEn: "Prime Location Showroom", location: "कॅम्प, पुणे", priceMr: "₹ २.४ कोटी", priceHi: "₹ २.४ करोड़", priceEn: "₹ 2.4 Cr", type: "shop", area: "450 sq.ft", tagMr: "दुकान विक्री", tagHi: "दुकान बिक्री", tagEn: "Shop Sale", img: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=600&h=400&fit=crop" },
+            { id: 3, nameMr: "मॉलमधील दुकान", nameHi: "मॉल में दुकान", nameEn: "Mall Shop", location: "अंधेरी, मुंबई", priceMr: "₹ ९५,०००/महिना", priceHi: "₹ ९५,०००/महीना", priceEn: "₹ 95,000/month", type: "shop", area: "520 sq.ft", tagMr: "दुकान भाडे", tagHi: "दुकान किराया", tagEn: "Shop Rent", img: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600&h=400&fit=crop" },
+            { id: 4, nameMr: "बँक्वेट हॉल (५०० क्षमता)", nameHi: "बैंक्वेट हॉल (५०० क्षमता)", nameEn: "Banquet Hall (500 capacity)", location: "नाशिक रोड, नाशिक", priceMr: "₹ ६०,०००/कार्यक्रम", priceHi: "₹ ६०,०००/इवेंट", priceEn: "₹ 60,000/event", type: "hall", capacity: "500 लोक", area: "4500 sq.ft", tagMr: "हॉल भाडे", tagHi: "हॉल किराया", tagEn: "Hall Rent", img: "https://images.unsplash.com/photo-1464366400600-7168b4af5100?w=600&h=400&fit=crop" },
+            { id: 5, nameMr: "लॉन / ओपन स्पेस इव्हेंट", nameHi: "लॉन / ओपन स्पेस इवेंट", nameEn: "Lawn / Open Space Event", location: "वाघोली, पुणे", priceMr: "₹ ३५,०००/कार्यक्रम", priceHi: "₹ ३५,०००/इवेंट", priceEn: "₹ 35,000/event", type: "hall", capacity: "300 लोक", area: "5000 sq.ft", tagMr: "लॉन भाडे", tagHi: "लॉन किराया", tagEn: "Lawn Rent", img: "https://images.unsplash.com/photo-1621274403997-37aace184f49?w=600&h=400&fit=crop" }
+        ];
+        
+        const translations = {
+            mr: { pageTitle: "हॉल आणि शॉप", pageDesc: "फंक्शन हॉल, लॉन, दुकाने, शोरूम भाड्याने किंवा विक्रीसाठी", details_btn: "तपशील" },
+            hi: { pageTitle: "हॉल और शॉप", pageDesc: "फंक्शन हॉल, लॉन, दुकानें, शोरूम किराए पर या बिक्री के लिए", details_btn: "विवरण" },
+            en: { pageTitle: "Hall & Shop", pageDesc: "Function halls, lawns, shops, showrooms for rent or sale", details_btn: "Details" }
+        };
+        
+        let currentLang = 'mr';
+        
+        function renderProperties() {
+            const container = document.getElementById('propertyGrid');
+            if (!container) return;
+            container.innerHTML = '';
+            const dict = translations[currentLang];
+            
+            hallShopProperties.forEach(prop => {
+                let name = currentLang === 'mr' ? prop.nameMr : (currentLang === 'hi' ? prop.nameHi : prop.nameEn);
+                let price = currentLang === 'mr' ? prop.priceMr : (currentLang === 'hi' ? prop.priceHi : prop.priceEn);
+                let tag = currentLang === 'mr' ? prop.tagMr : (currentLang === 'hi' ? prop.tagHi : prop.tagEn);
+                let typeIcon = prop.type === 'hall' ? 'fa-church' : 'fa-store';
+                let typeColor = prop.type === 'hall' ? 'bg-purple-600' : 'bg-amber-600';
+                
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden shadow-lg card-luxury border border-gray-100";
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${prop.img}" class="w-full h-56 object-cover" alt="property">
+                        <span class="absolute top-3 left-3 ${typeColor} text-white text-xs font-bold px-3 py-1 rounded-full"><i class="fas ${typeIcon} mr-1"></i> ${tag}</span>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                            <span class="text-white text-sm font-semibold"><i class="fas fa-map-marker-alt"></i> ${prop.location}</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-extrabold text-gray-800">${name}</h3>
+                        <div class="flex flex-wrap gap-3 mt-2 text-gray-500 text-sm">
+                            ${prop.capacity ? `<span><i class="fas fa-users"></i> ${prop.capacity}</span>` : ''}
+                            <span><i class="fas fa-ruler-combined"></i> ${prop.area}</span>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center border-t pt-4">
+                            <span class="text-2xl font-black text-[#1e6b5e]">${price}</span>
+                            <button class="bg-gray-100 hover:bg-[#1e6b5e] hover:text-white transition px-4 py-2 rounded-full text-sm font-semibold">${dict.details_btn}</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+            document.getElementById('pageTitle').innerText = dict.pageTitle;
+            document.getElementById('pageDesc').innerText = dict.pageDesc;
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('lang-btn-active'));
+            document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('lang-btn-active');
+            renderProperties();
+        }
+        
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+        });
+        
+        applyLanguage('mr');
+    </script>
+</body>
+</html>

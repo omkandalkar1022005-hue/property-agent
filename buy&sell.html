@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OK Real Estate - Buy&sell Property | खरेदी | खरीदें</title>
+    <!-- Tailwind + Fonts + Icons + AOS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #f8fafc; }
+        .hero-gradient-buy {
+            background: linear-gradient(135deg, #0b2b26 0%, #1e5a5a 100%);
+        }
+        .card-luxury {
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            backdrop-filter: blur(0px);
+        }
+        .card-luxury:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.35);
+        }
+        .filter-sidebar {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(2px);
+        }
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 5px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            outline: none;
+        }
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1e5a5a;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .lang-active {
+            background-color: #1e5a5a !important;
+            color: white !important;
+            border-color: #1e5a5a !important;
+        }
+        .badge-new {
+            background: linear-gradient(145deg, #f59e0b, #d97706);
+        }
+        .price-highlight {
+            background: linear-gradient(120deg, #eef2ff, #ffffff);
+        }
+        .transition-slow {
+            transition: all 0.25s ease;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #2c7a7a; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ========== HEADER with 3-Lang Support ========== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-md border-b border-gray-200">
+        <div class="container mx-auto px-5 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <a href="#" class="flex items-center space-x-2">
+                <i class="fas fa-building text-3xl text-[#1e5a5a]"></i>
+                <span class="text-2xl font-extrabold tracking-tight text-gray-800">OK <span class="text-[#1e5a5a]">Real Estate</span></span>
+            </a>
+            <div class="hidden md:flex items-center space-x-5">
+                <a href="index.html" class="font-medium text-gray-600 hover:text-[#1e5a5a] transition" data-key="home_link">Home</a>
+                <a href="buy&sell.html" class="font-semibold text-[#1e5a5a] border-b-2 border-[#f59e0b]" data-key="buy_link">Buy</a>
+               
+                <a href="rent.html" class="font-medium text-gray-600 hover:text-[#1e5a5a]" data-key="rent_link">Rent</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex bg-gray-100 rounded-full p-1 shadow-inner">
+                    <button data-lang="mr" class="lang-switch text-xs font-bold px-3 py-1.5 rounded-full transition-all mr-1">मराठी</button>
+                    <button data-lang="hi" class="lang-switch text-xs font-bold px-3 py-1.5 rounded-full transition-all mx-0.5">हिंदी</button>
+                    <button data-lang="en" class="lang-switch text-xs font-bold px-3 py-1.5 rounded-full transition-all">English</button>
+                </div>
+                <button class="bg-[#0b2b26] text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-[#1e5a5a] transition"><i class="fas fa-user-circle mr-1"></i> <span data-key="signin">Sign In</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO SECTION (Buy property focus) ========== -->
+    <section class="hero-gradient-buy text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container mx-auto px-5 lg:px-8 py-16 md:py-24 relative z-10 text-center" data-aos="fade-up">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-lg" data-key="hero_title">खरेदी करा तुमचे स्वप्नातील घर</h1>
+            <p class="text-white/90 text-lg md:text-xl mt-5 max-w-2xl mx-auto" data-key="hero_desc">लग्झरी अपार्टमेंट, स्वतंत्र घर, व्यावसायिक जागा — सर्वोत्तम पर्याय एकाच ठिकाणी</p>
+            <div class="mt-8 flex justify-center gap-3 flex-wrap">
+                <div class="bg-white/20 backdrop-blur rounded-full px-5 py-2 text-sm font-medium"><i class="fas fa-check-circle text-amber-300 mr-1"></i> <span data-key="badge1">२०००+ सूची</span></div>
+                <div class="bg-white/20 backdrop-blur rounded-full px-5 py-2 text-sm font-medium"><i class="fas fa-shield-alt text-amber-300 mr-1"></i> <span data-key="badge2">सत्यापित मालक</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FILTER SECTION + PROPERTY GRID (Impressive + Full Works) ========== -->
+    <div class="container mx-auto px-5 lg:px-8 py-10">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- SIDEBAR FILTERS (Advanced) -->
+            <aside class="lg:w-1/4 xl:w-1/5" data-aos="fade-right">
+                <div class="bg-white rounded-2xl shadow-xl p-5 sticky top-28 border border-gray-100 filter-sidebar">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2 border-b pb-3 mb-4" data-key="filter_title"><i class="fas fa-sliders-h text-[#1e5a5a]"></i> फिल्टर</h3>
+                    
+                    <div class="mb-5">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-key="property_type">मालमत्ता प्रकार</label>
+                        <select id="filterType" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-[#1e5a5a] outline-none">
+                            <option value="all" data-key="type_all">सर्व</option>
+                            <option value="apartment" data-key="type_apartment">अपार्टमेंट / फ्लॅट</option>
+                            <option value="villa" data-key="type_villa">व्हिला / बंगला</option>
+                            <option value="commercial" data-key="type_commercial">दुकान / कमर्शियल</option>
+                            <option value="plot" data-key="type_plot">जमीन / प्लॉट</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-key="bhk">BHK</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button data-bhk="1" class="bhk-filter px-4 py-1.5 rounded-full border text-sm transition-all bg-gray-50">1 BHK</button>
+                            <button data-bhk="2" class="bhk-filter px-4 py-1.5 rounded-full border text-sm transition-all bg-gray-50">2 BHK</button>
+                            <button data-bhk="3" class="bhk-filter px-4 py-1.5 rounded-full border text-sm transition-all bg-gray-50">3 BHK</button>
+                            <button data-bhk="4" class="bhk-filter px-4 py-1.5 rounded-full border text-sm transition-all bg-gray-50">4+ BHK</button>
+                            <button data-bhk="any" class="bhk-filter px-4 py-1.5 rounded-full border text-sm transition-all bg-gray-50" data-key="any_bhk">कोणतेही</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-key="price_range">किंमत श्रेणी (₹)</label>
+                        <div class="flex gap-3 items-center">
+                            <input type="number" id="minPrice" placeholder="Min" class="w-1/2 border rounded-xl px-3 py-2 text-sm">
+                            <span>-</span>
+                            <input type="number" id="maxPrice" placeholder="Max" class="w-1/2 border rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <div class="mt-3">
+                            <input type="range" id="priceSlider" min="0" max="50000000" step="500000" class="range-slider w-full">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1"><span>₹0</span><span>₹5 Cr+</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-key="city_label">शहर / लोकेशन</label>
+                        <select id="cityFilter" class="w-full border border-gray-300 rounded-xl px-4 py-2.5">
+                            <option value="all">सर्व शहरे</option>
+                            <option value="Pune">पुणे</option>
+                            <option value="Mumbai">मुंबई</option>
+                            <option value="Nashik">नाशिक</option>
+                            <option value="Nagpur">नागपूर</option>
+                        </select>
+                    </div>
+                    
+                    <button id="resetFilters" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2.5 rounded-xl font-semibold transition flex items-center justify-center gap-2"><i class="fas fa-undo-alt"></i> <span data-key="reset_btn">रीसेट फिल्टर</span></button>
+                </div>
+            </aside>
+            
+            <!-- PROPERTY GRID (Top Model Listings) -->
+            <main class="lg:w-3/4 xl:w-4/5" data-aos="fade-left">
+                <div class="flex justify-between items-center mb-6 flex-wrap gap-2">
+                    <h2 class="text-2xl font-bold text-gray-800" data-key="result_title">खरेदीसाठी सर्वोत्तम मालमत्ता</h2>
+                    <div class="text-sm text-gray-500"><span id="propertyCount">0</span> <span data-key="properties_found">मालमत्ता सापडल्या</span></div>
+                </div>
+                <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
+                    <!-- dynamic cards injected -->
+                </div>
+                <div id="noResultMsg" class="hidden text-center py-16 bg-white rounded-2xl shadow-sm mt-6">
+                    <i class="fas fa-home text-5xl text-gray-300 mb-3"></i>
+                    <p class="text-gray-500 text-lg" data-key="no_result">कोणतीही मालमत्ता सापडली नाही. कृपया फिल्टर बदला.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- CTA SECTION -->
+    <section class="py-14 bg-gradient-to-r from-[#0b2b26] to-[#1e5a5a] mt-10">
+        <div class="container mx-auto px-5 text-center text-white">
+            <h2 class="text-2xl md:text-3xl font-bold" data-key="cta_title">विक्रीसाठी मालमत्ता आहे का? आत्ता यादी करा</h2>
+            <button class="mt-5 bg-[#f59e0b] hover:bg-[#e67e22] text-gray-900 px-7 py-3 rounded-full font-bold shadow-lg transition"><i class="fas fa-plus-circle"></i> <span data-key="cta_btn">मालमत्ता पोस्ट करा (फ्री)</span></button>
+        </div>
+    </section>
+    
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center text-sm">
+        <p>© 2025 OK Real Estate - <span data-key="footer">Premium property marketplace. Trust & transparency guaranteed.</span></p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 700, once: true });
+        
+        // ---------- MULTI LANGUAGE DICTIONARY (3 languages fully integrated) ----------
+        const langData = {
+            mr: {
+                home_link: "मुख्यपृष्ठ", buy_link: "खरेदी&विक्री", sell_link: "विक्री", rent_link: "भाडे", signin: "साइन इन",
+                hero_title: "खरेदी करा तुमचे स्वप्नातील घर", hero_desc: "लग्झरी अपार्टमेंट, स्वतंत्र घर, व्यावसायिक जागा — सर्वोत्तम पर्याय एकाच ठिकाणी",
+                badge1: "२०००+ सूची", badge2: "सत्यापित मालक", filter_title: "फिल्टर", property_type: "मालमत्ता प्रकार",
+                type_all: "सर्व", type_apartment: "अपार्टमेंट / फ्लॅट", type_villa: "व्हिला / बंगला", type_commercial: "दुकान / कमर्शियल", type_plot: "जमीन / प्लॉट",
+                bhk: "BHK", any_bhk: "कोणतेही", price_range: "किंमत श्रेणी (₹)", city_label: "शहर / लोकेशन", reset_btn: "रीसेट फिल्टर",
+                result_title: "खरेदीसाठी सर्वोत्तम मालमत्ता", properties_found: "मालमत्ता सापडल्या", no_result: "कोणतीही मालमत्ता सापडली नाही. कृपया फिल्टर बदला.",
+                cta_title: "विक्रीसाठी मालमत्ता आहे का? आत्ता यादी करा", cta_btn: "मालमत्ता पोस्ट करा (फ्री)", footer: "प्रीमियम प्रॉपर्टी मार्केटप्लेस. विश्वास आणि पारदर्शकता हमी.",
+                details_btn: "तपशील", inquiry: "विचारपूस करा", featured: "फीचर्ड", areaLabel: "क्षेत्र", bathLabel: "बाथरूम",
+                property_details: "मालमत्ता तपशील",
+                details_btn: "तपशील",
+                inquiry_btn: "विचारपूस करा",
+                modal_city: "शहर",
+                modal_area: "क्षेत्र",
+                modal_rent: "भाडे",
+                modal_furnishing: "फर्निशिंग",
+                modal_beds: "बेडरूम",
+                modal_baths: "बाथरूम",
+                modal_sqft: "क्षेत्रफळ",
+                modal_category: "प्रकार",
+                modal_capacity: "क्षमता",
+                contact_msg: "संपर्कासाठी धन्यवाद! आम्ही लवकरच तुमच्याशी संपर्क साधू."
+
+            },
+            hi: {
+                home_link: "होम", buy_link: "खरीदें&बेचें", sell_link: "बेचें", rent_link: "किराया", signin: "साइन इन",
+                hero_title: "खरीदें अपना सपनों का घर", hero_desc: "लग्जरी अपार्टमेंट, विला, कमर्शियल स्पेस — सभी बेहतरीन विकल्प एक जगह",
+                badge1: "२०००+ लिस्टिंग", badge2: "सत्यापित मालिक", filter_title: "फ़िल्टर", property_type: "संपत्ति प्रकार",
+                type_all: "सभी", type_apartment: "अपार्टमेंट / फ्लैट", type_villa: "विला / बंगला", type_commercial: "दुकान / कमर्शियल", type_plot: "भूखंड / प्लॉट",
+                bhk: "BHK", any_bhk: "कोई भी", price_range: "मूल्य सीमा (₹)", city_label: "शहर / लोकेशन", reset_btn: "रीसेट फ़िल्टर",
+                result_title: "खरीद के लिए बेहतरीन संपत्तियाँ", properties_found: "संपत्तियाँ मिलीं", no_result: "कोई संपत्ति नहीं मिली। कृपया फ़िल्टर बदलें।",
+                cta_title: "क्या आपकी संपत्ति बिक्री के लिए है? अभी सूचीबद्ध करें", cta_btn: "संपत्ति पोस्ट करें (मुफ्त)", footer: "प्रीमियम प्रॉपर्टी मार्केटप्लेस। विश्वास और पारदर्शिता सुनिश्चित।",
+                details_btn: "विवरण", inquiry: "पूछताछ", featured: "फीचर्ड", areaLabel: "क्षेत्र", bathLabel: "बाथरूम",property_details: "संपत्ति विवरण",
+                details_btn: "विवरण",
+                inquiry_btn: "पूछताछ करें",
+                modal_city: "शहर",
+                modal_area: "क्षेत्र",
+                modal_rent: "किराया",
+                modal_furnishing: "फर्निशिंग",
+                modal_beds: "बेडरूम",
+                modal_baths: "बाथरूम",
+                modal_sqft: "क्षेत्रफल",
+                modal_category: "प्रकार",
+                modal_capacity: "क्षमता",
+                contact_msg: "संपर्क के लिए धन्यवाद! हम जल्द ही आपसे संपर्क करेंगे."
+            },
+            en: {
+                home_link: "Home", buy_link: "Buy&sell", sell_link: "Sell", rent_link: "Rent", signin: "Sign In",
+                hero_title: "Buy Your Dream Property Today", hero_desc: "Luxury apartments, villas, commercial spaces — all best options in one place",
+                badge1: "2000+ Listings", badge2: "Verified Owners", filter_title: "Filters", property_type: "Property Type",
+                type_all: "All", type_apartment: "Apartment / Flat", type_villa: "Villa / Bungalow", type_commercial: "Shop / Commercial", type_plot: "Land / Plot",
+                bhk: "BHK", any_bhk: "Any", price_range: "Price Range (₹)", city_label: "City / Location", reset_btn: "Reset Filters",
+                result_title: "Best Properties for Sale", properties_found: "properties found", no_result: "No properties found. Please adjust filters.",
+                cta_title: "Have a property to sell? List it now", cta_btn: "Post Property (Free)", footer: "Premium property marketplace. Trust & transparency guaranteed.",
+                details_btn: "Details", inquiry: "Inquire Now", featured: "Featured", areaLabel: "Area", bathLabel: "Bath",property_details: "Property Details",
+                details_btn: "Details",
+                inquiry_btn: "Inquire Now",
+                modal_city: "City",
+                modal_area: "Area",
+                modal_rent: "Rent",
+                modal_furnishing: "Furnishing",
+                modal_beds: "Bedrooms",
+                modal_baths: "Bathrooms",
+                modal_sqft: "Area (sq.ft)",
+                modal_category: "Category",
+                modal_capacity: "Capacity",
+                contact_msg: "Thank you for your interest! We will contact you shortly."
+                            }
+        };
+        
+        // MASTER PROPERTY DATABASE (Buy properties - impressive variety)
+        const properties = [
+            { id: 1, name: "2 BHK Premium Apartment", nameMr: "२ BHK प्रीमियम अपार्टमेंट", nameHi: "२ BHK प्रीमियम अपार्टमेंट", city: "Pune", area: "Kothrud", price: 12500000, bhk: 2, bathrooms: 2, sqft: 1050, type: "apartment", img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&h=400&fit=crop", featured: true },
+            { id: 2, name: "Luxury 3 BHK Villa", nameMr: "लग्झरी ३ BHK व्हिला", nameHi: "लग्जरी ३ BHK विला", city: "Pune", area: "Baner", price: 28500000, bhk: 3, bathrooms: 3, sqft: 2200, type: "villa", img: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&h=400&fit=crop", featured: true },
+            { id: 3, name: "Commercial Shop - Main Road", nameMr: "व्यावसायिक दुकान - मुख्य रस्ता", nameHi: "व्यावसायिक दुकान - मुख्य मार्ग", city: "Mumbai", area: "Andheri", price: 42000000, bhk: 0, bathrooms: 2, sqft: 580, type: "commercial", img: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=600&h=400&fit=crop", featured: false },
+            { id: 4, name: "Spacious 4 BHK Penthouse", nameMr: "प्रशस्त ४ BHK पेंटहाऊस", nameHi: "विशाल ४ BHK पेंटहाउस", city: "Mumbai", area: "Powai", price: 55000000, bhk: 4, bathrooms: 4, sqft: 2800, type: "apartment", img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop", featured: true },
+            { id: 5, name: "Residential Plot 1200 sq.yd", nameMr: "निवासी प्लॉट १२०० चौ.यार्ड", nameHi: "आवासीय प्लॉट १२०० वर्ग गज", city: "Nashik", area: "Gangapur Road", price: 7500000, bhk: 0, bathrooms: 0, sqft: 10800, type: "plot", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&h=400&fit=crop", featured: false },
+            { id: 6, name: "1 BHK Affordable Flat", nameMr: "१ BHK स्वस्त फ्लॅट", nameHi: "१ BHK किफायती फ्लैट", city: "Pune", area: "Hadapsar", price: 4800000, bhk: 1, bathrooms: 1, sqft: 520, type: "apartment", img: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&h=400&fit=crop", featured: false },
+            { id: 7, name: "3 BHK Luxury Apartment with Pool", nameMr: "३ BHK लग्झरी अपार्टमेंट (पूलसह)", nameHi: "३ BHK लग्जरी अपार्टमेंट (पूल के साथ)", city: "Nagpur", area: "Civil Lines", price: 16500000, bhk: 3, bathrooms: 3, sqft: 1750, type: "apartment", img: "https://images.unsplash.com/photo-1567496898669-ee935f5f647a?w=600&h=400&fit=crop", featured: true },
+            { id: 8, name: "Prime Commercial Office Space", nameMr: "प्राइम कमर्शियल ऑफिस", nameHi: "प्राइम कमर्शियल ऑफिस", city: "Pune", area: "Hinjewadi", price: 32000000, bhk: 0, bathrooms: 3, sqft: 1250, type: "commercial", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop", featured: false },
+            { id: 9, name: "Modern 2 BHK with Terrace", nameMr: "आधुनिक २ BHK टेरेससह", nameHi: "आधुनिक २ BHK टेरेस के साथ", city: "Nashik", area: "College Road", price: 8900000, bhk: 2, bathrooms: 2, sqft: 980, type: "apartment", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop", featured: false },
+            { id: 10, name: "Exclusive Bungalow with Garden", nameMr: "एक्सक्लुझिव्ह बंगला (गार्डनसह)", nameHi: "एक्सक्लूसिव बंगला (गार्डन के साथ)", city: "Mumbai", area: "Juhu", price: 125000000, bhk: 5, bathrooms: 5, sqft: 4200, type: "villa", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop", featured: true }
+        ];
+        
+        let currentLang = 'mr';
+        let activeBHK = 'any';
+        let activeType = 'all';
+        let minPriceVal = 0;
+        let maxPriceVal = 50000000;
+        let activeCity = 'all';
+        
+        function updateUIStrings() {
+            const dict = langData[currentLang];
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(dict[key]) el.innerHTML = dict[key];
+            });
+            // update filter selects placeholder texts
+            const typeSelect = document.getElementById('filterType');
+            if(typeSelect) {
+                for(let i=0;i<typeSelect.options.length;i++) {
+                    let opt = typeSelect.options[i];
+                    let val = opt.value;
+                    if(val === 'all') opt.text = dict.type_all;
+                    else if(val === 'apartment') opt.text = dict.type_apartment;
+                    else if(val === 'villa') opt.text = dict.type_villa;
+                    else if(val === 'commercial') opt.text = dict.type_commercial;
+                    else if(val === 'plot') opt.text = dict.type_plot;
+                }
+            }
+            const anyBhkBtn = document.querySelector('button[data-bhk="any"]');
+            if(anyBhkBtn && dict.any_bhk) anyBhkBtn.innerHTML = dict.any_bhk;
+            const citySelect = document.getElementById('cityFilter');
+            if(citySelect && citySelect.options[0]) citySelect.options[0].text = currentLang === 'mr' ? "सर्व शहरे" : (currentLang === 'hi' ? "सभी शहरें" : "All Cities");
+        }
+        
+        function renderProperties() {
+            let filtered = properties.filter(prop => {
+                if(activeType !== 'all' && prop.type !== activeType) return false;
+                if(activeBHK !== 'any') {
+                    if(activeBHK === '1' && prop.bhk !== 1) return false;
+                    if(activeBHK === '2' && prop.bhk !== 2) return false;
+                    if(activeBHK === '3' && prop.bhk !== 3) return false;
+                    if(activeBHK === '4' && (prop.bhk < 4 || prop.bhk === 0)) return false;
+                }
+                if(prop.price < minPriceVal || prop.price > maxPriceVal) return false;
+                if(activeCity !== 'all' && prop.city !== activeCity) return false;
+                return true;
+            });
+            
+            const container = document.getElementById('propertyGrid');
+            const noMsg = document.getElementById('noResultMsg');
+            const countSpan = document.getElementById('propertyCount');
+            countSpan.innerText = filtered.length;
+            if(filtered.length === 0) {
+                container.innerHTML = '';
+                noMsg.classList.remove('hidden');
+                return;
+            }
+            noMsg.classList.add('hidden');
+            container.innerHTML = '';
+            const dict = langData[currentLang];
+            filtered.forEach(prop => {
+                let displayName = currentLang === 'mr' ? prop.nameMr : (currentLang === 'hi' ? prop.nameHi : prop.name);
+                let priceStr = prop.price >= 10000000 ? `₹ ${(prop.price/10000000).toFixed(2)} Cr` : `₹ ${(prop.price/100000).toFixed(0)} Lac`;
+                let bhkText = prop.bhk > 0 ? `${prop.bhk} BHK` : (prop.type === 'commercial' ? 'Commercial' : 'Plot');
+                let areaVal = `${prop.sqft} sq.ft`;
+                let bathHtml = prop.bathrooms > 0 ? `<span><i class="fas fa-bath"></i> ${prop.bathrooms} ${dict.bathLabel || 'Bath'}</span>` : '';
+                let featuredBadge = prop.featured ? `<span class="absolute top-3 left-3 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow-md">${dict.featured || 'Featured'}</span>` : '';
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden shadow-xl card-luxury border border-gray-100";
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${prop.img}" class="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105" alt="property">
+                        ${featuredBadge}
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+                            <span class="text-white text-sm font-semibold"><i class="fas fa-map-marker-alt"></i> ${prop.area}, ${prop.city}</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-extrabold text-gray-800">${displayName}</h3>
+                        <div class="flex gap-3 mt-2 text-gray-500 text-sm flex-wrap">
+                            <span><i class="fas fa-bed"></i> ${bhkText}</span>
+                            ${bathHtml}
+                            <span><i class="fas fa-ruler-combined"></i> ${areaVal}</span>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center border-t pt-4">
+                            <div><span class="text-2xl font-black text-[#1e5a5a]">${priceStr}</span></div>
+                            <button class="inquiry-btn bg-[#0b2b26] hover:bg-[#1e5a5a] text-white px-4 py-2 rounded-full text-sm font-semibold shadow transition flex items-center gap-1" data-prop-name="${displayName}"><i class="fas fa-phone-alt"></i> ${dict.inquiry || "Inquire"}</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            document.querySelectorAll('.inquiry-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    let name = btn.getAttribute('data-prop-name');
+                    alert(currentLang === 'mr' ? `${name} साठी विचारपूस केल्याबद्दल धन्यवाद. आम्ही लवकरच संपर्क करू.` : (currentLang === 'hi' ? `${name} के लिए पूछताछ के लिए धन्यवाद। हम जल्द संपर्क करेंगे।` : `Thank you for inquiring about ${name}. We'll contact you soon.`));
+                });
+            });
+        }
+        
+        function applyAllFilters() {
+            minPriceVal = parseInt(document.getElementById('minPrice').value) || 0;
+            maxPriceVal = parseInt(document.getElementById('maxPrice').value) || 50000000;
+            if(minPriceVal < 0) minPriceVal = 0;
+            if(maxPriceVal > 50000000) maxPriceVal = 50000000;
+            if(minPriceVal > maxPriceVal) { let temp = minPriceVal; minPriceVal = maxPriceVal; maxPriceVal = temp; }
+            document.getElementById('minPrice').value = minPriceVal;
+            document.getElementById('maxPrice').value = maxPriceVal;
+            document.getElementById('priceSlider').value = maxPriceVal;
+            activeType = document.getElementById('filterType').value;
+            activeCity = document.getElementById('cityFilter').value;
+            renderProperties();
+        }
+        
+        // event listeners
+        document.querySelectorAll('.bhk-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.bhk-filter').forEach(b => b.classList.remove('bg-[#1e5a5a]', 'text-white', 'border-[#1e5a5a]'));
+                this.classList.add('bg-[#1e5a5a]', 'text-white', 'border-[#1e5a5a]');
+                activeBHK = this.getAttribute('data-bhk');
+                applyAllFilters();
+            });
+        });
+        document.getElementById('filterType')?.addEventListener('change', applyAllFilters);
+        document.getElementById('cityFilter')?.addEventListener('change', applyAllFilters);
+        document.getElementById('minPrice')?.addEventListener('input', applyAllFilters);
+        document.getElementById('maxPrice')?.addEventListener('input', applyAllFilters);
+        document.getElementById('priceSlider')?.addEventListener('input', (e) => { document.getElementById('maxPrice').value = e.target.value; applyAllFilters(); });
+        document.getElementById('resetFilters')?.addEventListener('click', () => {
+            document.getElementById('filterType').value = 'all';
+            document.getElementById('cityFilter').value = 'all';
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('priceSlider').value = 50000000;
+            minPriceVal = 0; maxPriceVal = 50000000;
+            activeBHK = 'any'; activeType = 'all'; activeCity = 'all';
+            document.querySelectorAll('.bhk-filter').forEach(b => b.classList.remove('bg-[#1e5a5a]', 'text-white'));
+            document.querySelector('.bhk-filter[data-bhk="any"]')?.classList.add('bg-[#1e5a5a]', 'text-white');
+            applyAllFilters();
+        });
+        
+        function setLanguage(lang) {
+            currentLang = lang;
+            updateUIStrings();
+            renderProperties();
+            document.querySelectorAll('.lang-switch').forEach(btn => btn.classList.remove('lang-active'));
+            document.querySelector(`.lang-switch[data-lang="${lang}"]`).classList.add('lang-active');
+        }
+        
+        document.querySelectorAll('.lang-switch').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+        });
+        
+        // initial load
+        setLanguage('mr');
+        document.querySelector('.bhk-filter[data-bhk="any"]')?.classList.add('bg-[#1e5a5a]', 'text-white');
+        document.getElementById('priceSlider').value = 50000000;
+        applyAllFilters();
+    </script>
+</body>
+</html>

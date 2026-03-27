@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>OK Real Estate - Rent Property | भाडे | किराया | Homes, PG, Shops, Halls, Offices</title>
+    <!-- Tailwind + Fonts + Icons + AOS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: #f7f9fc; }
+        .hero-gradient-rent {
+            background: linear-gradient(135deg, #1e3a2f 0%, #2c5e4c 100%);
+        }
+        .card-rent {
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .card-rent:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -15px rgba(0, 0, 0, 0.25);
+        }
+        .filter-card {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(2px);
+        }
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 5px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            outline: none;
+        }
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #2c5e4c;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .lang-active {
+            background-color: #2c5e4c !important;
+            color: white !important;
+            border-color: #2c5e4c !important;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #2c5e4c; border-radius: 10px; }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-container {
+            background: white;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 28px;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+        }
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #1e3a2f, #2c5e4c);
+            color: white;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .modal-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        .modal-close:hover {
+            background: rgba(255,255,255,0.4);
+            transform: rotate(90deg);
+        }
+        .modal-body {
+            padding: 24px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        .modal-body p {
+            margin: 12px 0;
+            display: flex;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 0;
+        }
+        .modal-body .label {
+            font-weight: 700;
+            width: 110px;
+            color: #1e3a2f;
+        }
+        .modal-body .value {
+            flex: 1;
+            color: #334155;
+        }
+        .modal-footer {
+            padding: 16px 24px;
+            background: #f8fafc;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .modal-inquiry-btn {
+            background: #f59e0b;
+            color: #1e3a2f;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .modal-inquiry-btn:hover {
+            background: #e67e22;
+            transform: scale(1.02);
+        }
+        .furnish-active {
+            background-color: #2c5e4c !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER with 3-Lang Support -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-md border-b border-gray-200">
+        <div class="container mx-auto px-5 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <a href="#" class="flex items-center space-x-2">
+                <i class="fas fa-building text-3xl text-[#2c5e4c]"></i>
+                <span class="text-2xl font-extrabold tracking-tight text-gray-800">OK <span class="text-[#2c5e4c]">Real Estate</span></span>
+            </a>
+            <div class="hidden md:flex items-center space-x-5">
+                <a href="index.html" class="font-medium text-gray-600 hover:text-[#2c5e4c] transition" data-key="home_link">Home</a>
+                <a href="buy&sell.html" class="font-medium text-gray-600 hover:text-[#2c5e4c]" data-key="buy_link">Buy</a>
+                <a href="rent.html" class="font-semibold text-[#2c5e4c] border-b-2 border-[#f59e0b]" data-key="rent_link">Rent</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="flex bg-gray-100 rounded-full p-1 shadow-inner">
+                    <button data-lang="mr" class="lang-switch text-xs font-bold px-3 py-1.5 rounded-full transition-all mr-1">मराठी</button>
+                    <button data-lang="hi" class="lang-switch text-xs font-bold px-3 py-1.5 rounded-full transition-all mx-0.5">हिंदी</button>
+                    <button data-lang="en" class="lang-switch text-xs font-bold px-3 py-1.5 rounded-full transition-all">English</button>
+                </div>
+                <button class="bg-[#1e3a2f] text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md hover:bg-[#2c5e4c] transition"><i class="fas fa-plus-circle mr-1"></i> <span data-key="post_property">Post Property</span></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-gradient-rent text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container mx-auto px-5 lg:px-8 py-16 md:py-24 relative z-10 text-center" data-aos="fade-up">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-lg" data-key="hero_title">भाड्याने घ्या सर्वोत्तम जागा</h1>
+            <p class="text-white/90 text-lg md:text-xl mt-5 max-w-2xl mx-auto" data-key="hero_desc">घर, रूम, पीजी, दुकान, हॉल, ऑफिस स्पेस — २००+ विश्वसनीय पर्याय एकाच ठिकाणी</p>
+            <div class="mt-8 flex justify-center gap-3 flex-wrap">
+                <div class="bg-white/20 backdrop-blur rounded-full px-5 py-2 text-sm font-medium"><i class="fas fa-home text-amber-300 mr-1"></i> <span data-key="badge1">२०००+ भाडे सूची</span></div>
+                <div class="bg-white/20 backdrop-blur rounded-full px-5 py-2 text-sm font-medium"><i class="fas fa-handshake text-amber-300 mr-1"></i> <span data-key="badge2">थेट मालकांशी संपर्क</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT: FILTERS + RENTAL GRID -->
+    <div class="container mx-auto px-5 lg:px-8 py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- ADVANCED FILTER SIDEBAR -->
+            <aside class="lg:w-1/4 xl:w-1/5" data-aos="fade-right">
+                <div class="bg-white rounded-2xl shadow-xl p-5 sticky top-28 border border-gray-100 filter-card">
+                    <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2 border-b pb-3 mb-4"><i class="fas fa-sliders-h text-[#2c5e4c]"></i> <span data-key="filter_title">भाडे फिल्टर</span></h3>
+                    
+                    <div class="mb-5">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-key="property_category">कॅटेगरी</label>
+                        <select id="categoryFilter" class="w-full border border-gray-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-[#2c5e4c] outline-none">
+                            <option value="all">सर्व</option>
+                            <option value="home">घर / फ्लॅट</option>
+                            <option value="room">रूम / पीजी</option>
+                            <option value="shop">दुकान / शॉप</option>
+                            <option value="hall">हॉल / लॉन</option>
+                            <option value="office">ऑफिस स्पेस</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-key="city_label">शहर</label>
+                        <select id="cityRentFilter" class="w-full border border-gray-300 rounded-xl px-4 py-2.5">
+                            <option value="all">सर्व शहरे</option>
+                            <option value="Pune">पुणे</option>
+                            <option value="Mumbai">मुंबई</option>
+                            <option value="Nashik">नाशिक</option>
+                            <option value="Nagpur">नागपूर</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-5">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-key="rent_range">भाडे श्रेणी (₹/महिना)</label>
+                        <div class="flex gap-3 items-center mb-2">
+                            <input type="number" id="minRent" placeholder="Min" class="w-1/2 border rounded-xl px-3 py-2 text-sm">
+                            <span>-</span>
+                            <input type="number" id="maxRent" placeholder="Max" class="w-1/2 border rounded-xl px-3 py-2 text-sm">
+                        </div>
+                        <input type="range" id="rentSlider" min="0" max="500000" step="5000" class="range-slider w-full">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1"><span>₹0</span><span>₹5 Lac+</span></div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2" data-key="furnishing">फर्निशिंग</label>
+                        <div class="flex gap-3">
+                            <button data-furnish="all" class="furnish-filter px-3 py-1.5 rounded-full border text-sm bg-gray-50 flex-1">सर्व</button>
+                            <button data-furnish="furnished" class="furnish-filter px-3 py-1.5 rounded-full border text-sm bg-gray-50">फर्निश्ड</button>
+                            <button data-furnish="unfurnished" class="furnish-filter px-3 py-1.5 rounded-full border text-sm bg-gray-50">अनफर्निश्ड</button>
+                        </div>
+                    </div>
+                    
+                    <button id="resetRentFilters" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-2.5 rounded-xl font-semibold transition flex items-center justify-center gap-2 mt-2"><i class="fas fa-undo-alt"></i> <span data-key="reset_btn">रीसेट फिल्टर</span></button>
+                </div>
+            </aside>
+            
+            <!-- RENTAL PROPERTY GRID -->
+            <main class="lg:w-3/4 xl:w-4/5" data-aos="fade-left">
+                <div class="flex justify-between items-center mb-6 flex-wrap gap-2">
+                    <h2 class="text-2xl font-bold text-gray-800" data-key="result_title">भाड्यासाठी उपलब्ध जागा</h2>
+                    <div class="text-sm text-gray-500"><span id="propertyCount">0</span> <span data-key="properties_found">मालमत्ता सापडल्या</span></div>
+                </div>
+                <div id="rentalGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
+                    <!-- dynamic cards injected -->
+                </div>
+                <div id="noResultMsg" class="hidden text-center py-16 bg-white rounded-2xl shadow-sm mt-6">
+                    <i class="fas fa-building text-5xl text-gray-300 mb-3"></i>
+                    <p class="text-gray-500 text-lg" data-key="no_result">कोणतीही भाडे मालमत्ता सापडली नाही. कृपया फिल्टर बदला.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- CTA SECTION -->
+    <section class="py-14 bg-gradient-to-r from-[#1e3a2f] to-[#2c5e4c] mt-8">
+        <div class="container mx-auto px-5 text-center text-white">
+            <h2 class="text-2xl md:text-3xl font-bold" data-key="cta_title">भाड्याने द्यायची जागा आहे का? त्वरित यादी करा</h2>
+            <button class="mt-5 bg-[#f59e0b] hover:bg-[#e67e22] text-gray-900 px-7 py-3 rounded-full font-bold shadow-lg transition"><i class="fas fa-plus-circle"></i> <span data-key="cta_btn">मालमत्ता पोस्ट करा (फ्री)</span></button>
+        </div>
+    </section>
+    
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center text-sm">
+        <p>© 2025 OK Real Estate - <span data-key="footer">Premium rental marketplace. Verified listings & direct owner connect.</span></p>
+    </footer>
+
+    <!-- MODAL STRUCTURE -->
+    <div id="propertyModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">मालमत्ता तपशील</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- dynamic content -->
+            </div>
+            <div class="modal-footer">
+                <button id="modalInquiryBtn" class="modal-inquiry-btn"><i class="fas fa-phone-alt"></i> <span id="modalInquiryText">विचारपूस करा</span></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 700, once: true });
+        
+        // ==================== 23+ RENTAL PROPERTIES ====================
+        const rentalProperties = [
+            { id: 1, nameMr: "२ BHK फॅमिली फ्लॅट", nameHi: "२ BHK फैमिली फ्लैट", nameEn: "2 BHK Family Flat", city: "Pune", area: "Kothrud", rent: 28000, furnishing: "furnished", category: "home", img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&h=400&fit=crop", beds: 2, baths: 2, sqft: 950 },
+            { id: 2, nameMr: "१ BHK आरामदायक रूम", nameHi: "१ BHK आरामदायक कमरा", nameEn: "1 BHK Cozy Room", city: "Pune", area: "Hinjewadi", rent: 12000, furnishing: "furnished", category: "room", img: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&h=400&fit=crop", beds: 1, baths: 1, sqft: 450 },
+            { id: 3, nameMr: "प्रीमियम पीजी (महिला)", nameHi: "प्रीमियम पीजी (महिला)", nameEn: "Premium PG (Women)", city: "Pune", area: "Viman Nagar", rent: 15000, furnishing: "furnished", category: "room", img: "https://images.unsplash.com/photo-1554995207-c18c203602cb?w=600&h=400&fit=crop", beds: 1, baths: 2, sqft: 380 },
+            { id: 4, nameMr: "मार्केट एरिया दुकान", nameHi: "मार्केट एरिया दुकान", nameEn: "Market Area Shop", city: "Mumbai", area: "Ghatkopar", rent: 45000, furnishing: "unfurnished", category: "shop", img: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=600&h=400&fit=crop", beds: 0, baths: 1, sqft: 280 },
+            { id: 5, nameMr: "भव्य फंक्शन हॉल", nameHi: "भव्य फंक्शन हॉल", nameEn: "Grand Function Hall", city: "Pune", area: "Shivajinagar", rent: 55000, furnishing: "furnished", category: "hall", img: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&h=400&fit=crop", beds: 0, baths: 3, sqft: 3200, capacity: "400 लोक" },
+            { id: 6, nameMr: "३ BHK लग्झरी अपार्टमेंट", nameHi: "३ BHK लग्जरी अपार्टमेंट", nameEn: "3 BHK Luxury Apartment", city: "Mumbai", area: "Andheri", rent: 85000, furnishing: "furnished", category: "home", img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop", beds: 3, baths: 3, sqft: 1450 },
+            { id: 7, nameMr: "कमर्शियल ऑफिस स्पेस", nameHi: "कमर्शियल ऑफिस स्पेस", nameEn: "Commercial Office Space", city: "Pune", area: "Baner", rent: 65000, furnishing: "unfurnished", category: "office", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop", beds: 0, baths: 2, sqft: 850 },
+            { id: 8, nameMr: "पीजी (पुरुष) समावेशी सुविधा", nameHi: "पीजी (पुरुष) समावेशी सुविधा", nameEn: "PG (Men) with meals", city: "Nashik", area: "College Road", rent: 8000, furnishing: "furnished", category: "room", img: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=600&h=400&fit=crop", beds: 1, baths: 2, sqft: 320 },
+            { id: 9, nameMr: "२ BHK सेमी-फर्निश्ड फ्लॅट", nameHi: "२ BHK सेमी-फर्निश्ड फ्लैट", nameEn: "2 BHK Semi-Furnished Flat", city: "Nagpur", area: "Dharampeth", rent: 18000, furnishing: "unfurnished", category: "home", img: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&h=400&fit=crop", beds: 2, baths: 2, sqft: 780 },
+            { id: 10, nameMr: "लॉन / ओपन स्पेस इव्हेंट", nameHi: "लॉन / ओपन स्पेस इवेंट", nameEn: "Lawn / Open Space Event", city: "Pune", area: "Wagholi", rent: 35000, furnishing: "unfurnished", category: "hall", img: "https://images.unsplash.com/photo-1621274403997-37aace184f49?w=600&h=400&fit=crop", beds: 0, baths: 2, sqft: 5000 },
+            { id: 11, nameMr: "प्राइम लोकेशन रिटेल शॉप", nameHi: "प्राइम लोकेशन रिटेल शॉप", nameEn: "Prime Location Retail Shop", city: "Mumbai", area: "Malad", rent: 62000, furnishing: "unfurnished", category: "shop", img: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop", beds: 0, baths: 1, sqft: 410 },
+            { id: 12, nameMr: "शेअर रूम (२ व्यक्ती)", nameHi: "शेयर रूम (२ व्यक्ति)", nameEn: "Shared Room (2 persons)", city: "Pune", area: "Kharadi", rent: 7000, furnishing: "furnished", category: "room", img: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600&h=400&fit=crop", beds: 1, baths: 1, sqft: 280 },
+            { id: 13, nameMr: "सोसायटी कम्युनिटी हॉल", nameHi: "सोसायटी कम्युनिटी हॉल", nameEn: "Society Community Hall", city: "Nashik", area: "Indira Nagar", rent: 12000, furnishing: "furnished", category: "hall", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&h=400&fit=crop", beds: 0, baths: 2, sqft: 800 },
+            { id: 14, nameMr: "४ BHK पेंटहाऊस (भाडे)", nameHi: "४ BHK पेंटहाउस (किराया)", nameEn: "4 BHK Penthouse (Rent)", city: "Mumbai", area: "Powai", rent: 175000, furnishing: "furnished", category: "home", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop", beds: 4, baths: 4, sqft: 2600 },
+            { id: 15, nameMr: "स्टार्टअप ऑफिस (को-वर्किंग)", nameHi: "स्टार्टअप ऑफिस (को-वर्किंग)", nameEn: "Startup Office (Co-working)", city: "Pune", area: "Hinjewadi", rent: 28000, furnishing: "furnished", category: "office", img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&h=400&fit=crop", beds: 0, baths: 2, sqft: 550 },
+            { id: 16, nameMr: "नवीन बांधकाम १ BHK", nameHi: "नया निर्माण १ BHK", nameEn: "New Construction 1 BHK", city: "Nagpur", area: "Manish Nagar", rent: 9500, furnishing: "unfurnished", category: "home", img: "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=600&h=400&fit=crop", beds: 1, baths: 1, sqft: 520 },
+            { id: 17, nameMr: "मॉलमधील दुकान", nameHi: "मॉल में दुकान", nameEn: "Shop Inside Mall", city: "Pune", area: "Aundh", rent: 95000, furnishing: "unfurnished", category: "shop", img: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=600&h=400&fit=crop", beds: 0, baths: 2, sqft: 520 },
+            { id: 18, nameMr: "लग्झरी पीजी (पुरुष/महिला)", nameHi: "लग्जरी पीजी (पुरुष/महिला)", nameEn: "Luxury PG (Men/Women)", city: "Mumbai", area: "Bandra", rent: 22000, furnishing: "furnished", category: "room", img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop", beds: 1, baths: 2, sqft: 400 },
+            { id: 19, nameMr: "कार्यालयीन इमारत (संपूर्ण मजला)", nameHi: "कार्यालयीन इमारत (पूर्ण मजला)", nameEn: "Office Building (Full Floor)", city: "Pune", area: "Kalyani Nagar", rent: 145000, furnishing: "unfurnished", category: "office", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop", beds: 0, baths: 4, sqft: 2800 },
+            { id: 20, nameMr: "बँक्वेट हॉल (२०० क्षमता)", nameHi: "बैंक्वेट हॉल (२०० क्षमता)", nameEn: "Banquet Hall (200 capacity)", city: "Nashik", area: "Gangapur Road", rent: 30000, furnishing: "furnished", category: "hall", img: "https://images.unsplash.com/photo-1464366400600-7168b4af5100?w=600&h=400&fit=crop", beds: 0, baths: 2, sqft: 1800, capacity: "200 लोक" },
+            { id: 21, nameMr: "२ BHK गार्डन फ्लॅट", nameHi: "२ BHK गार्डन फ्लैट", nameEn: "2 BHK Garden Flat", city: "Pune", area: "Wakad", rent: 25000, furnishing: "furnished", category: "home", img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop", beds: 2, baths: 2, sqft: 1100 },
+            { id: 22, nameMr: "महिला हॉस्टेल (सुरक्षित)", nameHi: "महिला हॉस्टल (सुरक्षित)", nameEn: "Women's Hostel (Safe)", city: "Nagpur", area: "Sadar", rent: 10000, furnishing: "furnished", category: "room", img: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&h=400&fit=crop", beds: 1, baths: 2, sqft: 340 },
+            { id: 23, nameMr: "शोरूम (हायवे फ्रंट)", nameHi: "शोरूम (हाईवे फ्रंट)", nameEn: "Showroom (Highway Front)", city: "Mumbai", area: "Thane", rent: 110000, furnishing: "unfurnished", category: "shop", img: "https://images.unsplash.com/photo-1604719312566-8912e9c8a213?w=600&h=400&fit=crop", beds: 0, baths: 2, sqft: 950 }
+        ];
+        
+        // ==================== LANGUAGE DICTIONARY ====================
+        const langRentData = {
+            mr: {
+                home_link: "मुख्यपृष्ठ", buy_link: "खरेदी&विक्री", rent_link: "भाडे", post_property: "मालमत्ता पोस्ट करा",
+                hero_title: "भाड्याने घ्या सर्वोत्तम जागा", hero_desc: "घर, रूम, पीजी, दुकान, हॉल, ऑफिस स्पेस — २००+ विश्वसनीय पर्याय एकाच ठिकाणी",
+                badge1: "२०००+ भाडे सूची", badge2: "थेट मालकांशी संपर्क", filter_title: "भाडे फिल्टर", property_category: "कॅटेगरी",
+                cat_all: "सर्व", cat_home: "घर / फ्लॅट", cat_room: "रूम / पीजी", cat_shop: "दुकान / शॉप", cat_hall: "हॉल / लॉन", cat_office: "ऑफिस स्पेस",
+                city_label: "शहर", rent_range: "भाडे श्रेणी (₹/महिना)", furnishing: "फर्निशिंग", reset_btn: "रीसेट फिल्टर",
+                result_title: "भाड्यासाठी उपलब्ध जागा", properties_found: "मालमत्ता सापडल्या", no_result: "कोणतीही भाडे मालमत्ता सापडली नाही. कृपया फिल्टर बदला.",
+                cta_title: "भाड्याने द्यायची जागा आहे का? त्वरित यादी करा", cta_btn: "मालमत्ता पोस्ट करा (फ्री)", footer: "Premium rental marketplace.",
+                details_btn: "तपशील", inquiry: "विचारपूस", furnished_txt: "फर्निश्ड", unfurnished_txt: "अनफर्निश्ड",
+                property_details: "मालमत्ता तपशील", inquiry_btn: "विचारपूस करा",
+                modal_city: "शहर", modal_area: "क्षेत्र", modal_rent: "भाडे", modal_furnishing: "फर्निशिंग",
+                modal_beds: "बेडरूम", modal_baths: "बाथरूम", modal_sqft: "क्षेत्रफळ", modal_category: "प्रकार", modal_capacity: "क्षमता",
+                contact_msg: "संपर्कासाठी धन्यवाद! आम्ही लवकरच तुमच्याशी संपर्क साधू."
+            },
+            hi: {
+                home_link: "होम", buy_link: "खरीदें&बेचे", rent_link: "किराया", post_property: "संपत्ति पोस्ट करें",
+                hero_title: "किराए पर लें बेहतरीन जगह", hero_desc: "घर, कमरा, पीजी, दुकान, हॉल, ऑफिस स्पेस — २००+ भरोसेमंद विकल्प",
+                badge1: "२०००+ किराया लिस्टिंग", badge2: "सीधे मालिक से संपर्क", filter_title: "किराया फ़िल्टर", property_category: "श्रेणी",
+                cat_all: "सभी", cat_home: "घर / फ्लैट", cat_room: "कमरा / पीजी", cat_shop: "दुकान / शॉप", cat_hall: "हॉल / लॉन", cat_office: "ऑफिस स्पेस",
+                city_label: "शहर", rent_range: "किराया सीमा (₹/महीना)", furnishing: "फर्निशिंग", reset_btn: "रीसेट फ़िल्टर",
+                result_title: "किराए के लिए उपलब्ध जगहें", properties_found: "संपत्तियाँ मिलीं", no_result: "कोई किराये की संपत्ति नहीं मिली",
+                cta_title: "क्या आपकी जगह किराए पर देनी है? अभी लिस्ट करें", cta_btn: "संपत्ति पोस्ट करें (मुफ्त)", footer: "प्रीमियम रेंटल मार्केटप्लेस",
+                details_btn: "विवरण", inquiry: "पूछताछ", furnished_txt: "फर्निश्ड", unfurnished_txt: "अनफर्निश्ड",
+                property_details: "संपत्ति विवरण", inquiry_btn: "पूछताछ करें",
+                modal_city: "शहर", modal_area: "क्षेत्र", modal_rent: "किराया", modal_furnishing: "फर्निशिंग",
+                modal_beds: "बेडरूम", modal_baths: "बाथरूम", modal_sqft: "क्षेत्रफल", modal_category: "प्रकार", modal_capacity: "क्षमता",
+                contact_msg: "संपर्क के लिए धन्यवाद! हम जल्द ही आपसे संपर्क करेंगे."
+            },
+            en: {
+                home_link: "Home", buy_link: "Buy&sell", rent_link: "Rent", post_property: "Post Property",
+                hero_title: "Rent the Best Spaces", hero_desc: "Homes, Rooms, PG, Shops, Halls, Offices — 200+ trusted options",
+                badge1: "2000+ Rent Listings", badge2: "Direct Owner Connect", filter_title: "Rent Filters", property_category: "Category",
+                cat_all: "All", cat_home: "Home / Flat", cat_room: "Room / PG", cat_shop: "Shop / Store", cat_hall: "Hall / Lawn", cat_office: "Office Space",
+                city_label: "City", rent_range: "Rent Range (₹/month)", furnishing: "Furnishing", reset_btn: "Reset Filters",
+                result_title: "Available Properties for Rent", properties_found: "properties found", no_result: "No rental properties found",
+                cta_title: "Have a space to rent? List it now", cta_btn: "Post Property (Free)", footer: "Premium rental marketplace",
+                details_btn: "Details", inquiry: "Inquire", furnished_txt: "Furnished", unfurnished_txt: "Unfurnished",
+                property_details: "Property Details", inquiry_btn: "Inquire Now",
+                modal_city: "City", modal_area: "Area", modal_rent: "Rent", modal_furnishing: "Furnishing",
+                modal_beds: "Bedrooms", modal_baths: "Bathrooms", modal_sqft: "Area (sq.ft)", modal_category: "Category", modal_capacity: "Capacity",
+                contact_msg: "Thank you for your interest! We will contact you shortly."
+            }
+        };
+        
+        let currentLang = 'mr';
+        let activeCategory = 'all';
+        let activeCity = 'all';
+        let minRentVal = 0;
+        let maxRentVal = 500000;
+        let activeFurnish = 'all';
+        let currentModalProperty = null;
+        
+        function updateLangUI() {
+            const dict = langRentData[currentLang];
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(dict[key]) el.innerHTML = dict[key];
+            });
+            const catSelect = document.getElementById('categoryFilter');
+            if(catSelect) {
+                for(let i=0;i<catSelect.options.length;i++) {
+                    let opt = catSelect.options[i];
+                    let val = opt.value;
+                    if(val === 'all') opt.text = dict.cat_all;
+                    else if(val === 'home') opt.text = dict.cat_home;
+                    else if(val === 'room') opt.text = dict.cat_room;
+                    else if(val === 'shop') opt.text = dict.cat_shop;
+                    else if(val === 'hall') opt.text = dict.cat_hall;
+                    else if(val === 'office') opt.text = dict.cat_office;
+                }
+            }
+            document.getElementById('modalTitle').innerText = dict.property_details;
+            document.getElementById('modalInquiryText').innerText = dict.inquiry_btn;
+        }
+        
+        function showPropertyDetails(propertyId) {
+            const prop = rentalProperties.find(p => p.id === propertyId);
+            if (!prop) return;
+            currentModalProperty = prop;
+            const dict = langRentData[currentLang];
+            const displayName = currentLang === 'mr' ? prop.nameMr : (currentLang === 'hi' ? prop.nameHi : prop.nameEn);
+            const categoryName = dict[`cat_${prop.category}`] || prop.category;
+            const furnishText = prop.furnishing === 'furnished' ? dict.furnished_txt : dict.unfurnished_txt;
+            const rentStr = prop.rent >= 100000 ? `₹ ${(prop.rent/100000).toFixed(1)} Lac/mo` : `₹ ${prop.rent.toLocaleString()}/mo`;
+            
+            let extraDetails = '';
+            if (prop.category === 'hall' && prop.capacity) {
+                extraDetails = `<p><span class="label">${dict.modal_capacity}:</span><span class="value">${prop.capacity}</span></p>`;
+            } else if (prop.beds > 0) {
+                extraDetails = `<p><span class="label">${dict.modal_beds}:</span><span class="value">${prop.beds} ${prop.beds === 1 ? 'Bed' : 'Beds'}</span></p>`;
+            }
+            
+            document.getElementById('modalBody').innerHTML = `
+                <p><span class="label">${dict.modal_category}:</span><span class="value"><i class="fas ${prop.category === 'home' ? 'fa-home' : (prop.category === 'room' ? 'fa-bed' : (prop.category === 'shop' ? 'fa-store' : (prop.category === 'hall' ? 'fa-church' : 'fa-building')))}"></i> ${categoryName}</span></p>
+                <p><span class="label">${dict.modal_city}:</span><span class="value">${prop.city}</span></p>
+                <p><span class="label">${dict.modal_area}:</span><span class="value">${prop.area}</span></p>
+                <p><span class="label">${dict.modal_rent}:</span><span class="value"><span class="text-xl font-bold text-[#2c5e4c]">${rentStr}</span></span></p>
+                <p><span class="label">${dict.modal_furnishing}:</span><span class="value">${furnishText}</span></p>
+                ${prop.baths > 0 ? `<p><span class="label">${dict.modal_baths}:</span><span class="value">${prop.baths}</span></p>` : ''}
+                ${extraDetails}
+                <p><span class="label">${dict.modal_sqft}:</span><span class="value">${prop.sqft} sq.ft</span></p>
+            `;
+            document.getElementById('propertyModal').classList.add('active');
+        }
+        
+        function closeModal() {
+            document.getElementById('propertyModal').classList.remove('active');
+            currentModalProperty = null;
+        }
+        
+        function renderRentalProperties() {
+            let filtered = rentalProperties.filter(prop => {
+                if(activeCategory !== 'all' && prop.category !== activeCategory) return false;
+                if(activeCity !== 'all' && prop.city !== activeCity) return false;
+                if(prop.rent < minRentVal || prop.rent > maxRentVal) return false;
+                if(activeFurnish !== 'all' && prop.furnishing !== activeFurnish) return false;
+                return true;
+            });
+            
+            const container = document.getElementById('rentalGrid');
+            const noMsg = document.getElementById('noResultMsg');
+            const countSpan = document.getElementById('propertyCount');
+            countSpan.innerText = filtered.length;
+            if(filtered.length === 0) {
+                container.innerHTML = '';
+                noMsg.classList.remove('hidden');
+                return;
+            }
+            noMsg.classList.add('hidden');
+            container.innerHTML = '';
+            const dict = langRentData[currentLang];
+            
+            filtered.forEach(prop => {
+                let displayName = currentLang === 'mr' ? prop.nameMr : (currentLang === 'hi' ? prop.nameHi : prop.nameEn);
+                let rentStr = prop.rent >= 100000 ? `₹ ${(prop.rent/100000).toFixed(1)} Lac/mo` : `₹ ${prop.rent.toLocaleString()}/mo`;
+                let furnishText = prop.furnishing === 'furnished' ? dict.furnished_txt : dict.unfurnished_txt;
+                let categoryIcon = prop.category === 'home' ? 'fa-home' : (prop.category === 'room' ? 'fa-bed' : (prop.category === 'shop' ? 'fa-store' : (prop.category === 'hall' ? 'fa-church' : 'fa-building')));
+                let extraFeature = '';
+                if(prop.category === 'hall' && prop.capacity) extraFeature = `<span><i class="fas fa-users"></i> ${prop.capacity}</span>`;
+                else if(prop.beds > 0) extraFeature = `<span><i class="fas fa-bed"></i> ${prop.beds} ${prop.beds === 1 ? 'Bed' : 'Beds'}</span>`;
+                else extraFeature = `<span><i class="fas fa-ruler-combined"></i> ${prop.sqft} sq.ft</span>`;
+                
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden shadow-lg card-rent border border-gray-100 group";
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${prop.img}" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-105" alt="rental">
+                        <div class="absolute top-3 left-3 bg-black/70 text-white text-xs font-bold px-2.5 py-1 rounded-full backdrop-blur-sm"><i class="fas ${categoryIcon} mr-1"></i> ${dict[`cat_${prop.category}`] || prop.category}</div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
+                            <span class="text-white text-sm font-semibold"><i class="fas fa-map-marker-alt"></i> ${prop.area}, ${prop.city}</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-xl font-extrabold text-gray-800">${displayName}</h3>
+                        <div class="flex flex-wrap gap-3 mt-2 text-gray-500 text-sm">
+                            ${extraFeature}
+                            <span><i class="fas fa-bath"></i> ${prop.baths} Bath</span>
+                            <span><i class="fas fa-couch"></i> ${furnishText}</span>
+                        </div>
+                        <div class="mt-4 flex justify-between items-center border-t pt-4 gap-2 flex-wrap">
+                            <div><span class="text-2xl font-black text-[#2c5e4c]">${rentStr}</span></div>
+                            <div class="flex gap-2">
+                                <button class="details-rent-btn bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-full text-sm font-semibold transition" data-prop-id="${prop.id}"><i class="fas fa-info-circle"></i> ${dict.details_btn}</button>
+                                <button class="inquiry-rent-btn bg-[#1e3a2f] hover:bg-[#2c5e4c] text-white px-3 py-2 rounded-full text-sm font-semibold shadow transition flex items-center gap-1" data-prop-name="${displayName}"><i class="fas fa-phone-alt"></i> ${dict.inquiry}</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            document.querySelectorAll('.details-rent-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const propId = parseInt(btn.getAttribute('data-prop-id'));
+                    showPropertyDetails(propId);
+                });
+            });
+            
+            document.querySelectorAll('.inquiry-rent-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    let name = btn.getAttribute('data-prop-name');
+                    let msg = currentLang === 'mr' ? `${name} साठी विचारपूस केल्याबद्दल धन्यवाद. आम्ही लवकरच संपर्क करू.` : (currentLang === 'hi' ? `${name} के लिए पूछताछ के लिए धन्यवाद। हम जल्द संपर्क करेंगे।` : `Thank you for inquiring about ${name}. We'll contact you soon.`);
+                    alert(msg);
+                });
+            });
+        }
+        
+        function applyRentFilters() {
+            minRentVal = parseInt(document.getElementById('minRent').value) || 0;
+            maxRentVal = parseInt(document.getElementById('maxRent').value) || 500000;
+            if(minRentVal < 0) minRentVal = 0;
+            if(maxRentVal > 500000) maxRentVal = 500000;
+            if(minRentVal > maxRentVal) { let tmp = minRentVal; minRentVal = maxRentVal; maxRentVal = tmp; }
+            document.getElementById('minRent').value = minRentVal;
+            document.getElementById('maxRent').value = maxRentVal;
+            document.getElementById('rentSlider').value = maxRentVal;
+            activeCategory = document.getElementById('categoryFilter').value;
+            activeCity = document.getElementById('cityRentFilter').value;
+            renderRentalProperties();
+        }
+        
+        // Event Listeners
+        document.getElementById('categoryFilter')?.addEventListener('change', applyRentFilters);
+        document.getElementById('cityRentFilter')?.addEventListener('change', applyRentFilters);
+        document.getElementById('minRent')?.addEventListener('input', applyRentFilters);
+        document.getElementById('maxRent')?.addEventListener('input', applyRentFilters);
+        document.getElementById('rentSlider')?.addEventListener('input', (e) => { document.getElementById('maxRent').value = e.target.value; applyRentFilters(); });
+        
+        document.querySelectorAll('.furnish-filter').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.furnish-filter').forEach(b => b.classList.remove('bg-[#2c5e4c]', 'text-white'));
+                this.classList.add('bg-[#2c5e4c]', 'text-white');
+                activeFurnish = this.getAttribute('data-furnish');
+                applyRentFilters();
+            });
+        });
+        
+        document.getElementById('resetRentFilters')?.addEventListener('click', () => {
+            document.getElementById('categoryFilter').value = 'all';
+            document.getElementById('cityRentFilter').value = 'all';
+            document.getElementById('minRent').value = '';
+            document.getElementById('maxRent').value = '';
+            document.getElementById('rentSlider').value = 500000;
+            minRentVal = 0; maxRentVal = 500000;
+            activeCategory = 'all'; activeCity = 'all'; activeFurnish = 'all';
+            document.querySelectorAll('.furnish-filter').forEach(b => b.classList.remove('bg-[#2c5e4c]', 'text-white'));
+            document.querySelector('.furnish-filter[data-furnish="all"]')?.classList.add('bg-[#2c5e4c]', 'text-white');
+            applyRentFilters();
+        });
+        
+        document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+        document.getElementById('propertyModal')?.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('propertyModal')) closeModal();
+        });
+        document.getElementById('modalInquiryBtn')?.addEventListener('click', () => {
+            if (currentModalProperty) {
+                const dict = langRentData[currentLang];
+                const name = currentLang === 'mr' ? currentModalProperty.nameMr : (currentLang === 'hi' ? currentModalProperty.nameHi : currentModalProperty.nameEn);
+                alert(dict.contact_msg);
+                closeModal();
+            }
+        });
+        
+        function setLanguage(lang) {
+            currentLang = lang;
+            updateLangUI();
+            renderRentalProperties();
+            document.querySelectorAll('.lang-switch').forEach(btn => btn.classList.remove('lang-active'));
+            document.querySelector(`.lang-switch[data-lang="${lang}"]`).classList.add('lang-active');
+        }
+        
+        document.querySelectorAll('.lang-switch').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+        });
+        
+        // Initialize
+        setLanguage('mr');
+        document.querySelector('.furnish-filter[data-furnish="all"]')?.classList.add('bg-[#2c5e4c]', 'text-white');
+        applyRentFilters();
+    </script>
+</body>
+</html>
